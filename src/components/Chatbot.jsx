@@ -98,9 +98,8 @@ const Chatbot = ({ isOpen, onClose }) => {
       return;
     }
     const now = Date.now();
-    if (now - lastMessageTime < 3000) {
-      const wait = Math.ceil((3000 - (now - lastMessageTime)) / 1000);
-      setError(`Wait ${wait}s before sending again.`);
+    if (now - lastMessageTime < 1500) {
+      setError(`Please wait a moment before sending again.`);
       setTimeout(() => setError(null), 2000);
       return;
     }
