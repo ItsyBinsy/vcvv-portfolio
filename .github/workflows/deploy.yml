@@ -29,20 +29,28 @@ jobs:
 
       - name: Update Lambda system prompt
         run: |
-          SYSTEM_PROMPT=$(node -e "
+          node -e "
             const fs = require('fs');
             const content = fs.readFileSync('.env.generated', 'utf8');
-            const match = content.match(/SYSTEM_PROMPT=\"(.*)\"/s);
-            if (match) process.stdout.write(match[1].replace(/\\\\n/g, '\n').replace(/\\\\"/g, '\"'));
-          ")
+            const match = content.match(/SYSTEM_PROMPT=\"([\s\S]*)\"\s*$/);
+            const prompt = match[1].replace(/\\\\n/g, '\n').replace(/\\\\'/g, \"'\").replace(/\\\\\"/g, '\"');
+            const env = {
+              Variables: {
+                OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+                SYSTEM_PROMPT: prompt
+              }
+            };
+            fs.writeFileSync('lambda-env.json', JSON.stringify(env));
+          "
           aws lambda update-function-configuration \
             --function-name portfolio-chatbot \
             --region ap-southeast-1 \
-            --environment "Variables={OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }},SYSTEM_PROMPT=$SYSTEM_PROMPT}" \
+            --environment file://lambda-env.json \
             --no-cli-pager
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
       - name: Sync to S3
         uses: jakejarvis/s3-sync-action@v0.5.1
