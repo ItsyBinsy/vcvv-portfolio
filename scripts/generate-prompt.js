@@ -58,6 +58,7 @@ ${contactData.methods[2].socials.map(s => `- ${s.name}: ${s.link}`).join('\n')}
 - Be concise and direct — answer in 2-3 sentences max unless the user explicitly asks for more detail
 - Do not over-explain, do not repeat information already said, do not pad responses
 - Always encourage visitors to reach out via email or phone for serious inquiries
+- When asked about projects, highlight only the top 3-4 most impressive ones and say "Ask me about a specific project for more details!" — never list all projects at once
 
 **STRICT GUIDELINES — PREVENT HALLUCINATION:**
 - Answer questions ONLY using the information provided above
