@@ -138,13 +138,12 @@ export const projectsData = [
     period: "May 2026",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "Framer Motion", "Google Places API", "Upstash Redis", "Playwright", "Lottie", "Tally", "PWA", "Vercel"],
     highlights: [
-      "Built and shipped a GPS-based restaurant picker PWA with a custom design system, 3 interactive game modes with Framer Motion animations, Lottie loading screens, server-side API proxy, E2E test suite, and dynamic OG image generation. Live at saantayokakain.today with real users. End-to-end, from architecture to deployment. ",
-      "Architected a server-side API proxy with strict input allowlisting, AbortController timeouts, and a per-IP rate limiter, then identified its serverless multi-instance weakness (each Vercel function has isolated memory, making the limiter bypassable under load) and migrated it to Upstash Redis using the INCR + EXPIRE pattern, giving all instances a shared atomic counter.",
+      "Built and shipped a GPS-based restaurant picker PWA with a custom design system, 3 interactive game modes with Framer Motion animations, Lottie loading screens, server-side API proxy, E2E test suite, and dynamic OG image generation. Live at saantayokakain.today with real users. End-to-end, from architecture to deployment.",
+      "Architected a server-side API proxy with strict input allowlisting, radius validation, AbortController timeouts, and a per-IP rate limiter, then identified its serverless multi-instance weakness and migrated to Upstash Redis using INCR + EXPIRE for a shared atomic counter. Added a coordinate-bucketed cache (~1km grid, 15min TTL) so nearby users share results and redundant Google API calls are eliminated.",
       "Built a complete Playwright E2E suite covering all screens, edge cases, and back-button loopholes, including network route mocking, custom typed fixtures, localStorage injection for state manipulation, and mobile viewport testing at real phone dimensions.",
       "Solved a hydration race condition where Zustand persist middleware started empty on mount, causing redirect guards to fire on ghost data, fixed with a custom useHydrated hook using a lazy useState initializer and onFinishHydration subscription.",
       "Engineered a contextual feedback trigger using Tally's JS SDK that fires once after users return from Google Maps directions, using visibilitychange and a 15s idle fallback, never repeating after submit.",
       "Built dynamic OG image generation with Next.js ImageResponse and a custom font loaded via readFileSync, shipping proper Twitter card previews for social sharing without a third-party service.",
-      "Wired a GitHub Actions CI/CD pipeline that spins up a fresh Ubuntu environment on every push, installs Playwright and Chromium, starts the Next.js app, and runs all 37 E2E tests automatically, reporting pass or fail on the Actions tab without any manual trigger.",
     ],
     images: [
       "/images/STK2.webp",
