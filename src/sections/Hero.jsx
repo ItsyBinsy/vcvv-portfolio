@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { MdDownload, MdArrowOutward } from 'react-icons/md';
 import { heroData } from '../utils/data';
 import { useDarkMode } from '../context/DarkModeContext';
-import TypingAnimation from '../components/TypingAnimation';
 
 const Hero = () => {
   const { isDarkMode } = useDarkMode();
@@ -98,17 +97,10 @@ const Hero = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.45 }}
       >
-        {/* Typing role */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-white/6 border border-gray-200 dark:border-white/10">
-          <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0" />
-          <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-            <TypingAnimation
-              texts={['Web & Mobile App Developer', 'QA & Software Tester', 'Full-Stack Developer']}
-              typingSpeed={75}
-              deletingSpeed={45}
-              delayBetweenTexts={2200}
-            />
-          </span>
+        {/* Role */}
+        <div>
+          <p className="text-base font-bold text-gray-900 dark:text-white leading-tight tracking-tight">Full-Stack Developer</p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5 font-medium">Web · Mobile · QA</p>
         </div>
 
         <span className="text-gray-300 dark:text-gray-700 text-sm">·</span>

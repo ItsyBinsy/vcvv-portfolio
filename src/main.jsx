@@ -24,6 +24,18 @@ document.addEventListener('visibilitychange', () => {
   document.hidden ? lenis.stop() : lenis.start()
 })
 
+// Keep Lambda warm — ping every 4 minutes to prevent cold starts
+const apiUrl = import.meta.env.VITE_API_URL
+if (apiUrl) {
+  const warmup = () => fetch(apiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: '__warmup__', history: [] }),
+  }).catch(() => {})
+  warmup()
+  setInterval(warmup, 4 * 60 * 1000)
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <DarkModeProvider>

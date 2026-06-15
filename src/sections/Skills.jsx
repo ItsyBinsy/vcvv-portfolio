@@ -108,7 +108,7 @@ const Skills = ({ defaultOpen = false, onModalClose } = {}) => {
       <div className="flex items-center justify-end mb-4">
         <button
           onClick={() => setIsModalOpen(true)}
-          className="text-xs font-semibold text-yellow-600 dark:text-yellow-400 hover:text-yellow-500 dark:hover:text-yellow-300 transition-colors duration-200"
+          className="text-xs font-semibold text-amber-700 dark:text-yellow-400 hover:text-amber-800 dark:hover:text-yellow-300 transition-colors duration-200"
         >
           View All →
         </button>

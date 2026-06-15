@@ -117,7 +117,7 @@ const FloatingNav = ({ onChatToggle }) => {
     <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
       {/* Minimalistic Container with Liquid Morphing */}
       <div
-        className="relative bg-white dark:bg-[#1C1C1E] p-2 border-2 border-gray-200 dark:border-gray-700 transition-all duration-700 ease-out"
+        className={`relative bg-white dark:bg-[#1C1C1E] p-2 border-2 border-gray-200 dark:border-gray-700 transition-all duration-700 ease-out${activeIcon === null ? ' blob-idle' : ''}`}
         style={{
           ...getBlobStyle(),
           boxShadow: '0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1)'

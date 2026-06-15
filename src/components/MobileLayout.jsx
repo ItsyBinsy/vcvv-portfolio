@@ -6,14 +6,12 @@ import { SiGmail, SiGithub } from 'react-icons/si';
 import { RiFacebookLine, RiLinkedinLine } from 'react-icons/ri';
 import { LuGithub } from 'react-icons/lu';
 import BottomSheet from './BottomSheet';
-import TypingAnimation from './TypingAnimation';
 import { heroData, projectsData, skillsData, certificationsData, contactData } from '../utils/data';
 import { useManilaTime } from '../hooks/useManilaTime';
 import { iconMap } from '../utils/iconMap';
 import { useDarkMode } from '../context/DarkModeContext';
 import { Badge } from './ui/badge';
 
-const HERO_ROLES = ['Web & Mobile App Developer', 'QA & Software Tester', 'Full-Stack Developer'];
 
 
 const categoryColors = {
@@ -95,12 +93,10 @@ const HeroScreen = ({ onScrollDown }) => {
           Vince Carl<br />Viaña
         </h1>
 
-        {/* Role typing pill */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0" />
-          <span className="text-xs font-semibold text-white/90">
-            <TypingAnimation texts={HERO_ROLES} typingSpeed={80} deletingSpeed={50} delayBetweenTexts={2000} />
-          </span>
+        {/* Role */}
+        <div className="mb-4">
+          <p className="text-lg font-bold text-white leading-tight tracking-tight">Full-Stack Developer</p>
+          <p className="text-xs text-white/45 mt-0.5 font-medium">Web · Mobile · QA</p>
         </div>
 
         {/* Edu + CV row */}
