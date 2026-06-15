@@ -27,31 +27,6 @@ jobs:
         env:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
 
-      - name: Update Lambda system prompt
-        run: |
-          node -e "
-            const fs = require('fs');
-            const content = fs.readFileSync('.env.generated', 'utf8');
-            const match = content.match(/SYSTEM_PROMPT=\"([\s\S]*)\"\s*$/);
-            const prompt = match[1].replace(/\\\\n/g, '\n').replace(/\\\\'/g, \"'\").replace(/\\\\\"/g, '\"');
-            const env = {
-              Variables: {
-                OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-                SYSTEM_PROMPT: prompt
-              }
-            };
-            fs.writeFileSync('lambda-env.json', JSON.stringify(env));
-          "
-          aws lambda update-function-configuration \
-            --function-name portfolio-chatbot \
-            --region ap-southeast-1 \
-            --environment file://lambda-env.json \
-            --no-cli-pager
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-
       - name: Sync to S3
         uses: jakejarvis/s3-sync-action@v0.5.1
         with:
@@ -62,6 +37,15 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: ap-southeast-1
           SOURCE_DIR: dist
+
+      - name: Upload prompt.json to S3
+        run: |
+          aws s3 cp prompt.json s3://vinceviana-portfolio-465362303457-ap-southeast-1-an/prompt.json \
+            --content-type application/json \
+            --region ap-southeast-1
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
       - name: Invalidate CloudFront
         uses: chetan/invalidate-cloudfront-action@v2

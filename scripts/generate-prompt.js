@@ -5,19 +5,16 @@ import { heroData, skillsData, projectsData, certificationsData, contactData } f
 import { writeFileSync } from 'fs';
 
 const projectsBlock = projectsData.map((p, i) => {
-  const lines = [
-    `${i + 1}. **${p.title}**`,
-    `   - Role: ${p.role}${p.period ? ` · ${p.period}` : ''}`,
-    `   - Tech: ${p.tech.join(', ')}`,
+  const parts = [
+    `${i + 1}. ${p.title} — ${p.role}${p.period ? ` (${p.period})` : ''}`,
+    `   Tech: ${p.tech.join(', ')}`,
   ];
-  if (p.highlights?.length) {
-    p.highlights.forEach(h => lines.push(`   - ${h}`));
-  }
-  if (p.link) lines.push(`   - Live: ${p.link}`);
-  if (p.github) lines.push(`   - GitHub: ${p.github}`);
-  if (p.isPrivate && !p.link && !p.github) lines.push(`   - Private project`);
-  return lines.join('\n');
-}).join('\n\n');
+  if (p.highlights?.length) parts.push(`   Highlights:\n${p.highlights.map(h => `     - ${h}`).join('\n')}`);
+  if (p.link) parts.push(`   Live: ${p.link}`);
+  if (p.github) parts.push(`   GitHub: ${p.github}`);
+  if (p.isPrivate && !p.link && !p.github) parts.push(`   Private project`);
+  return parts.join('\n');
+}).join('\n');
 
 const certsBlock = certificationsData.map(c =>
   `- ${c.name} — ${c.issuer} (${c.date})`
@@ -79,7 +76,10 @@ A: Vince specializes in ReactJS, Next.js, Node.js, Laravel, and Flutter. He also
 Q: How do I contact Vince?
 A: You can reach Vince at ${contactData.methods[0].value} or ${contactData.methods[1].value}. He's also on Facebook and LinkedIn.`;
 
-// Write to .env.generated — picked up by the build and passed to Lambda
+// Write prompt.json — uploaded to S3 separately in CI
+writeFileSync('prompt.json', JSON.stringify({ systemPrompt }), { encoding: 'utf8' });
+
+// Also write .env.generated (kept for reference)
 writeFileSync('.env.generated', `SYSTEM_PROMPT="${systemPrompt.replace(/"/g, '\\"').replace(/\n/g, '\\n')}"\n`, { encoding: 'utf8' });
 
 console.log(`✓ System prompt generated (${systemPrompt.length} chars)`);
