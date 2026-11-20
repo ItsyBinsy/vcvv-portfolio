@@ -1,42 +1,52 @@
 # vcvv-portfolio
 
-Personal portfolio website for Vince Carl Viaña — Full-Stack Developer.
+Personal portfolio website for Vince Carl Viaña — Full-Stack Developer, with an AI chatbot that answers questions about his work.
 
 ## Stack
 
 | Layer | Tech |
 |---|---|
 | Frontend | React 19, Vite 7, Tailwind CSS v4, Framer Motion v12 |
+| UI primitives | shadcn/ui (Base UI), class-variance-authority, tw-animate-css |
 | Scroll | Lenis smooth scroll |
 | Icons | Lucide React, React Icons |
-| Chatbot backend | AWS Lambda (Node.js ESM), OpenAI GPT-4o-mini |
+| Chat rendering | react-markdown |
+| Chatbot backend (production) | AWS Lambda (Node.js ESM), OpenAI GPT-4o-mini |
+| Chatbot backend (alternative) | Vercel serverless function in `api/chat.js` |
 | Hosting | AWS S3 + CloudFront |
+| Analytics | Vercel Analytics |
 | CI/CD | GitHub Actions |
 
 ## Project Structure
 
 ```
+api/
+  chat.js               # Vercel serverless chatbot endpoint (in-memory rate limiting)
+scripts/
+  generate-prompt.js    # Reads data.js, writes prompt.json (+ .env.generated)
+  convert-images.mjs    # One-off PNG/JPG -> WebP converter (needs `sharp`, not a dependency)
 src/
   App.jsx               # Desktop layout root, hero scroll animation
-  main.jsx              # Lenis setup, Lambda warmup ping
-  index.css             # Global styles, blob-breathe keyframe
+  main.jsx              # Lenis setup, Lambda warmup ping, Vercel Analytics
+  index.css, App.css    # Global styles
   components/
     FloatingNav.jsx     # Slime-blob nav with idle breathing animation
-    ChatBot.jsx         # AI chat UI, calls Lambda endpoint
+    Chatbot.jsx         # AI chat UI (lazy-loaded), calls the chat endpoint
     MobileLayout.jsx    # Mobile-only layout
-  sections/
-    Hero.jsx            # Hero panel (static title, staggered name reveal)
-    Projects.jsx        # Project cards
-    Skills.jsx          # Skill categories
-    Certifications.jsx  # Cert cards
-    About.jsx           # About section
-    Contact.jsx         # Contact links
-  utils/
-    data.js             # SINGLE SOURCE OF TRUTH — all portfolio content
+    BentoCard, ProjectCard, SkillCard, CertCard, StatusCard, Modal, BottomSheet,
+    CustomCursor, ImageWithSkeleton, TypingAnimation
+    ui/                 # shadcn primitives (badge, button, dialog, input, sheet)
+  sections/             # Hero, Projects, Skills, Certifications, About, Contact
+  hooks/                # useCursorSpotlight, useInfiniteScroll, useManilaTime, useScrollReveal
   context/
     DarkModeContext.jsx # Dark mode provider
-scripts/
-  generate-prompt.js    # Reads data.js, writes prompt.json for Lambda
+  lib/utils.js          # cn() helper
+  utils/
+    data.js             # SINGLE SOURCE OF TRUTH — all portfolio content
+    constants.js, iconMap.js
+public/
+  images/               # PNG/JPG originals with .webp variants
+  Vince_Carl_Viana_Resume.pdf
 .github/workflows/
   deploy.yml            # Build → S3 sync → upload prompt.json → CloudFront invalidate
 ```
@@ -52,16 +62,22 @@ scripts/
 4. CloudFront serves it at `https://d346uyzvno67q.cloudfront.net/prompt.json`
 5. Lambda fetches from that URL on each request — no env var size limit
 
-**Lambda warmup:** `main.jsx` pings the Lambda endpoint every 4 minutes to prevent cold-start 500s.
+The Lambda function's source is not in this repo; it is managed in the AWS console.
+
+**Chat endpoint selection:** `Chatbot.jsx` posts to `VITE_API_URL` if set, otherwise falls back to `/api/chat` (the Vercel function).
+
+**Lambda warmup:** when `VITE_API_URL` is set, `main.jsx` pings it every 4 minutes (`message: "__warmup__"`) to prevent cold-start 500s.
 
 ## Environment Variables
 
 | Variable | Where | Purpose |
 |---|---|---|
-| `VITE_API_URL` | GitHub Secret + `.env.local` | Lambda endpoint URL |
-| `OPENAI_API_KEY` | AWS Lambda env vars | OpenAI key (set directly in Lambda console) |
+| `VITE_API_URL` | GitHub Secret + `.env.local` | Lambda endpoint URL (omit to use `/api/chat`) |
+| `OPENAI_API_KEY` | AWS Lambda env vars (or Vercel, for `api/chat.js`) | OpenAI key |
 | `AWS_ACCESS_KEY_ID` | GitHub Secret | S3/CloudFront deploy |
 | `AWS_SECRET_ACCESS_KEY` | GitHub Secret | S3/CloudFront deploy |
+
+See `.env.example` for a template.
 
 ## Local Development
 
@@ -70,15 +86,25 @@ npm install
 npm run dev
 ```
 
-For the chatbot to work locally, create `.env.local`:
+For the chatbot to work locally, create `.env.local` with the Lambda endpoint:
 ```
 VITE_API_URL=https://3fubkoqlfh.execute-api.ap-southeast-1.amazonaws.com/default/portfolio-chatbot
 ```
 
+### Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Vite dev server |
+| `npm run build` | Generate `prompt.json`, then build to `dist/` |
+| `npm run generate-prompt` | Regenerate `prompt.json` only |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | ESLint |
+
 ## Deploy
 
 Push to `main` — GitHub Actions handles everything:
-1. Builds the site (`generate-prompt.js` runs as part of build)
+1. Builds the site (`generate-prompt.js` runs as part of build, Node 22)
 2. Syncs `dist/` to S3 bucket `vinceviana-portfolio-465362303457-ap-southeast-1-an`
 3. Uploads `prompt.json` to the same S3 bucket
 4. Invalidates CloudFront distribution `ELC61YBNBYOQ3`
@@ -87,11 +113,17 @@ Push to `main` — GitHub Actions handles everything:
 
 **Edit `src/utils/data.js` only.** The UI and chatbot both update automatically on next deploy.
 
+To change which projects the chatbot leads with, edit `TOP_PROJECT_TITLES` in `scripts/generate-prompt.js`.
+
 To preview the generated chatbot prompt locally:
 ```bash
 npm run generate-prompt
-# writes prompt.json and .env.generated to project root
+# writes prompt.json and .env.generated to project root (both generated, don't edit)
 ```
+
+## Other Docs
+
+`AI_CHATBOT_GUIDE.md`, `RATE_LIMITING.md`, `MODERN_CHATBOT_FEATURES.md` and `SETUP_COMPLETE.md` were written for the original Vercel-based chatbot setup and may not reflect the current AWS Lambda production flow.
 
 ## Author
 
