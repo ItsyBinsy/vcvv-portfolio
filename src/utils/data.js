@@ -67,8 +67,9 @@ export const skillsData = {
         { name: "Laravel", icon: "SiLaravel", description: "Built Barangay 24/7 with Laravel, covering full MVC structure, role-based access control, Eloquent ORM, and deployment to DigitalOcean." },
         { name: "RESTful APIs", icon: "SiExpress", description: "Designed and consumed REST APIs across multiple projects, from building them in Express and Laravel to integrating third-party APIs like Google Places and Strapi." },
         { name: "MVC Architecture", icon: "SiDotnet", description: "Applied MVC consistently across Laravel, ASP.NET, and AngularJS projects. Separation of concerns is second nature across different stacks." },
-        { name: "ASP.NET Core", icon: "SiDotnet", description: "Contributed to a .NET 9 CQRS backend at Blackfort, resolving bug tickets across MediatR handlers, Entity Framework Core, and Web API controllers in a professional codebase." },
-        { name: "Blazor WebAssembly", icon: "SiDotnet", description: "Worked on the Blazor WebAssembly client for BF Timesheet during internship, fixing frontend bugs across Telerik UI components and wasm-rendered pages." },
+        { name: "ASP.NET Core", icon: "SiDotnet", description: "Owns full-stack feature delivery on HMBITS at Blackfort, a production CQRS backend built with MediatR, Entity Framework Core, and Web API controllers, after starting out resolving bug tickets on it as an intern." },
+        { name: "Swagger", icon: "SiSwagger", description: "Documented and explored ASP.NET Core Web API endpoints with Swagger on HMBITS at Blackfort, using it to verify request/response shapes and hand off a clear contract to the frontend team." },
+        { name: "Blazor WebAssembly", icon: "SiDotnet", description: "Builds and maintains the Blazor WebAssembly client for HMBITS at Blackfort, shipping full features across Telerik UI components and wasm-rendered pages, not just fixing bugs in them." },
         { name: "GraphQL", icon: "SiGraphql", description: "Queried GraphQL APIs with typed schemas in projects using Strapi's GraphQL endpoint, understanding query structure, fragments, and reducing over-fetching." },
       ],
     },
@@ -99,7 +100,7 @@ export const skillsData = {
       skills: [
         { name: "Git", icon: "SiGit", description: "Used Git daily across all projects, covering branching, rebasing, conflict resolution, and maintaining clean commit history in solo and team environments." },
         { name: "GitHub", icon: "SiGithub", description: "Managed repositories, submitted PRs for code review, and collaborated with teams on GitHub across internship and academic projects." },
-        { name: "Azure DevOps", icon: "MdOutlineDevices", description: "Used daily during internship at Blackfort, covering sprint boards, CI/CD pipelines, Azure Repos, and PR-based code review in a real consulting team environment." },
+        { name: "Azure DevOps", icon: "MdOutlineDevices", description: "Used daily at Blackfort from internship through full-time, covering sprint boards, CI/CD pipelines, Azure Repos, and PR-based code review in a real consulting team environment." },
         { name: "Digital Ocean", icon: "SiDigitalocean", description: "Deployed and managed StudAI and Barangay 24/7 on DigitalOcean droplets, covering server config, DNS, and keeping production environments running." },
         { name: "Docker", icon: "SiDocker", description: "Worked with Docker in the BF Timesheet project at Blackfort, with containerized .NET services as part of the internship development environment." },
         { name: "GitHub Copilot", icon: "SiGithubcopilot", description: "Used as an AI pair programmer to accelerate boilerplate, explore APIs, and validate patterns without losing understanding of what gets generated." },
@@ -121,7 +122,7 @@ export const skillsData = {
         { name: "Postman", icon: "SiPostman", description: "Tested and documented REST APIs during development and QA, verifying endpoints, inspecting payloads, and catching integration issues before they reach the frontend." },
         { name: "Python", icon: "SiPython", description: "Built an AI evaluation suite in Python using DeepEval and GPT-3.5-turbo as an LLM judge, testing 9 cases across summarization and chatbot response quality metrics." },
         { name: "Playwright", icon: "MdOutlineBugReport", description: "Wrote a full E2E test suite for Saan Tayo Kakain, covering all screens, network route mocking, localStorage injection, custom typed fixtures, and mobile viewport testing." },
-        { name: "Bug Tracking", icon: "MdOutlineBugReport", description: "Resolved bug tickets on Azure DevOps during internship at Blackfort, triaging, reproducing, fixing, and submitting PRs across both The Learning Library and BF Timesheet projects." },
+        { name: "Bug Tracking", icon: "MdOutlineBugReport", description: "Triaged, reproduced, fixed, and submitted PRs for bug tickets on Azure DevOps at Blackfort, from internship work on The Learning Library and BF Timesheet through full ownership of fixes on HMBITS today." },
         { name: "Copywriting", icon: "MdOutlineEditNote", description: "Wrote web copy for client projects and managed content for social media pages with followings ranging from 10K to over 1M." },
         { name: "Social Media Mgmt", icon: "MdOutlineEditNote", description: "Managed content calendars and audience engagement for online influencer pages from 2022 to 2025, growing and maintaining accounts across platforms." },
       ],
@@ -131,6 +132,35 @@ export const skillsData = {
 
 // Projects Section Data
 export const projectsData = [
+  {
+    title: "HMBITS - Human Milk Bank Information Tracking System",
+    role: "Software Engineer (Full-Stack) · Blackfort Consulting PH",
+    period: "July 2026 - Present",
+    tech: ["C#", "ASP.NET Core", "Web API", "Swagger", "Blazor WebAssembly", "Entity Framework Core", "MediatR (CQRS)", "Telerik UI", "MySQL", "SQL Server", "Azure DevOps"],
+    highlights: [
+      "Owns full-stack feature delivery on HMBITS, an active healthcare platform tracking the full lifecycle of donor milk from registration through pasteurization and dispensing, with role-based access control separating staff, admin, and donor-facing experiences, moving from an internship bug-ticket role into shipping complete features end-to-end across a C#, ASP.NET Core Web API, and Blazor WebAssembly stack within a real Agile SDLC.",
+      "Led the effort to make the platform properly multi-tenant across milk banks, auditing and reworking data access, permissions, and reporting that originally assumed a single milk bank, so staff, records, and inventory are now correctly scoped and isolated per milk bank across the system.",
+      "Worked on a versioned dynamic form system powering donor screening, consent, and physical exam workflows, where every update to a form template is preserved as a new version rather than overwriting history, keeping past submissions auditable.",
+      "Diagnosed and resolved production issues reported by QA and a partner mobile team, including a deployment-only file-download failure and an Excel import flow that surfaced raw technical errors to end users, replacing them with clear, actionable messages.",
+      "Introduced a split between In-System and Non-System inventory tracking, building a manual ledger system with Excel import and export for stock recorded outside the normal donation pipeline, plus a Total Bottles metric combining both into a single accurate total on the Inventory dashboard.",
+      "Got firsthand, production-grade experience writing Entity Framework Core database migrations, seeding reference data, and caching API responses, all while working directly against an existing, already-deployed database instead of one built from scratch.",
+      "Delivered a donor email verification status feature end-to-end, connecting the identity and authentication service to the Web API and surfacing it as a clear visual indicator on the staff-facing Donors grid, closing a visibility gap flagged during a sprint review.",
+      "Collaborated across engineering, QA, and product each sprint, picking up backlog items and bug tickets, designing the approach, implementing and testing across the full stack, and documenting API endpoints with Swagger for the team."
+    ],
+    images: [
+      "/images/hmb1.webp",
+      "/images/hmb2.webp",
+      "/images/hmb3.webp",
+      "/images/hmb4.webp",
+      "/images/hmb5.webp",
+      "/images/hmb6.webp",
+      "/images/hmb7.webp",
+      "/images/hmb8.webp",
+      "/images/hmb9.webp",
+    ],
+    link: null,
+    isPrivate: true,
+  },
   {
     title: "Saan Tayo Kakain",
     useContain: true,

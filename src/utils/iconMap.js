@@ -40,6 +40,7 @@ import {
   SiRedis,
   SiAmazonwebservices,
   SiGithubactions,
+  SiSwagger,
 } from 'react-icons/si';
 import { MdOutlineCheckCircle, MdOutlineBugReport, MdOutlineDevices, MdOutlineEditNote, MdOutlineTerminal } from 'react-icons/md';
 
@@ -83,6 +84,7 @@ export const iconMap = {
   SiRedis,
   SiAmazonwebservices,
   SiGithubactions,
+  SiSwagger,
   MdOutlineCheckCircle,
   MdOutlineTerminal,
   MdOutlineBugReport,

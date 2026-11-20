@@ -6,7 +6,7 @@ const TOP_PROJECT_TITLES = [
   "Saan Tayo Kakain",
   "The Learning Library Daily Drill (WikayGaling) - Filipino Vocabulary Quiz App",
   "StudAI - AI-Driven Study Buddy",
-  "BF Timesheet - Timesheet Management System",
+  "HMBITS - Human Milk Bank Information Tracking System",
 ];
 
 const topProjects = projectsData.filter(p => TOP_PROJECT_TITLES.includes(p.title));
