@@ -28,6 +28,7 @@ export const skillsData = {
     { name: "Node.js", icon: "SiNodedotjs", description: "Built backend services and RESTful APIs with efficient server-side JavaScript runtime." },
     { name: "Express.js", icon: "SiExpress", description: "Created scalable web applications and APIs with minimalist Node.js framework." },
     { name: "Laravel", icon: "SiLaravel", description: "Developed full-featured web applications with elegant PHP framework and MVC architecture." },
+    { name: "ASP.NET Core", icon: "SiDotnet", description: "Owns full-stack feature delivery on a production healthcare platform at Blackfort, building complete features across a CQRS Web API and Blazor WebAssembly stack." },
     { name: "Flutter", icon: "SiFlutter", description: "Built cross-platform mobile apps with expressive UI using Dart and Flutter SDK." },
     { name: "MySQL", icon: "SiMysql", description: "Designed databases and handled data persistence with CRUD operations across academic and client projects." },
     { name: "Firebase", icon: "SiFirebase", description: "Integrated real-time database, authentication, and cloud functions in full-stack applications." },
@@ -68,8 +69,10 @@ export const skillsData = {
         { name: "RESTful APIs", icon: "SiExpress", description: "Designed and consumed REST APIs across multiple projects, from building them in Express and Laravel to integrating third-party APIs like Google Places and Strapi." },
         { name: "MVC Architecture", icon: "SiDotnet", description: "Applied MVC consistently across Laravel, ASP.NET, and AngularJS projects. Separation of concerns is second nature across different stacks." },
         { name: "ASP.NET Core", icon: "SiDotnet", description: "Owns full-stack feature delivery on HMBITS at Blackfort, a production CQRS backend built with MediatR, Entity Framework Core, and Web API controllers, after starting out resolving bug tickets on it as an intern." },
+        { name: "MediatR (CQRS)", icon: "SiDotnet", description: "Applies the CQRS pattern with MediatR across HMBITS and BF Timesheet at Blackfort, separating commands and queries into dedicated handlers in real enterprise-scale ASP.NET Core codebases." },
         { name: "Swagger", icon: "SiSwagger", description: "Documented and explored ASP.NET Core Web API endpoints with Swagger on HMBITS at Blackfort, using it to verify request/response shapes and hand off a clear contract to the frontend team." },
         { name: "Blazor WebAssembly", icon: "SiDotnet", description: "Builds and maintains the Blazor WebAssembly client for HMBITS at Blackfort, shipping full features across Telerik UI components and wasm-rendered pages, not just fixing bugs in them." },
+        { name: "Telerik UI", icon: "SiDotnet", description: "Builds and ships UI with Telerik's Blazor component suite on HMBITS at Blackfort, including grids, forms, and dialogs, after first touching it fixing bugs during the BF Timesheet internship." },
         { name: "GraphQL", icon: "SiGraphql", description: "Queried GraphQL APIs with typed schemas in projects using Strapi's GraphQL endpoint, understanding query structure, fragments, and reducing over-fetching." },
       ],
     },
@@ -90,6 +93,7 @@ export const skillsData = {
         { name: "Firebase", icon: "SiFirebase", description: "Used across two projects: Cloud Firestore with composite queries and cascading updates in NamNam, and Realtime Database for live quiz battles with connection tracking in StudAI." },
         { name: "HeidiSQL", icon: "SiMysql", description: "Primary tool for inspecting, querying, and debugging MySQL databases during development, used across all MySQL-backed projects." },
         { name: "PostgreSQL", icon: "SiPostgresql", description: "Worked with PostgreSQL through Supabase, covering schema design, row-level security, and real-time subscriptions backed by Postgres under the hood." },
+        { name: "Entity Framework Core", icon: "SiDotnet", description: "Writes EF Core migrations, seeds reference data, caches API responses, and builds LINQ-based queries against an existing production database on HMBITS at Blackfort, after first using it for data access on BF Timesheet." },
         { name: "SQL Server", icon: "SiDotnet", description: "Used SQL Server with Entity Framework Core for data access in the BF Timesheet system at Blackfort, covering migrations, relationships, and LINQ-based querying." },
         { name: "Strapi", icon: "SiStrapi", description: "Consumed Strapi v5 REST API in The Learning Library Daily Drill project, working with content types, media fields, and relational data served from a headless CMS in production." },
         { name: "Redis", icon: "SiRedis", description: "Used Upstash Redis in Saan Tayo Kakain to implement a distributed rate limiter using the INCR + EXPIRE pattern, giving all serverless Vercel instances a shared atomic counter to replace an in-memory limiter that was bypassable under load." },
@@ -136,16 +140,14 @@ export const projectsData = [
     title: "HMBITS - Human Milk Bank Information Tracking System",
     role: "Software Engineer (Full-Stack) · Blackfort Consulting PH",
     period: "July 2026 - Present",
-    tech: ["C#", "ASP.NET Core", "Web API", "Swagger", "Blazor WebAssembly", "Entity Framework Core", "MediatR (CQRS)", "Telerik UI", "MySQL", "SQL Server", "Azure DevOps"],
+    tech: ["C#", "ASP.NET Core", "Blazor WebAssembly", "MediatR (CQRS)", "Web API", "REST API", "Swagger", "Entity Framework Core", "MySQL", "SQL Server", "Telerik UI", "Azure DevOps"],
     highlights: [
       "Owns full-stack feature delivery on HMBITS, an active healthcare platform tracking the full lifecycle of donor milk from registration through pasteurization and dispensing, with role-based access control separating staff, admin, and donor-facing experiences, moving from an internship bug-ticket role into shipping complete features end-to-end across a C#, ASP.NET Core Web API, and Blazor WebAssembly stack within a real Agile SDLC.",
       "Led the effort to make the platform properly multi-tenant across milk banks, auditing and reworking data access, permissions, and reporting that originally assumed a single milk bank, so staff, records, and inventory are now correctly scoped and isolated per milk bank across the system.",
-      "Worked on a versioned dynamic form system powering donor screening, consent, and physical exam workflows, where every update to a form template is preserved as a new version rather than overwriting history, keeping past submissions auditable.",
-      "Diagnosed and resolved production issues reported by QA and a partner mobile team, including a deployment-only file-download failure and an Excel import flow that surfaced raw technical errors to end users, replacing them with clear, actionable messages.",
+      "Worked on a versioned dynamic form system powering donor screening, consent, and physical exam workflows, where every update to a form template is preserved as a new version rather than overwriting history, while gaining firsthand, production-grade experience writing Entity Framework Core migrations, seeding reference data, and caching API responses against an already-deployed database.",
       "Introduced a split between In-System and Non-System inventory tracking, building a manual ledger system with Excel import and export for stock recorded outside the normal donation pipeline, plus a Total Bottles metric combining both into a single accurate total on the Inventory dashboard.",
-      "Got firsthand, production-grade experience writing Entity Framework Core database migrations, seeding reference data, and caching API responses, all while working directly against an existing, already-deployed database instead of one built from scratch.",
-      "Delivered a donor email verification status feature end-to-end, connecting the identity and authentication service to the Web API and surfacing it as a clear visual indicator on the staff-facing Donors grid, closing a visibility gap flagged during a sprint review.",
-      "Collaborated across engineering, QA, and product each sprint, picking up backlog items and bug tickets, designing the approach, implementing and testing across the full stack, and documenting API endpoints with Swagger for the team."
+      "Diagnosed and resolved production issues reported by QA and a partner mobile team, including a deployment-only file-download failure and an Excel import flow that surfaced raw technical errors to end users, and separately delivered a donor email verification status feature surfaced as a clear visual indicator on the staff-facing Donors grid.",
+      "Collaborated across engineering, QA, and product each sprint, picking up backlog items and bug tickets, designing the approach, implementing and testing across the full stack, and documenting RESTful API endpoints with Swagger for the team."
     ],
     images: [
       "/images/hmb1.webp",
@@ -166,7 +168,7 @@ export const projectsData = [
     useContain: true,
     role: "Full-Stack Developer & QA · Personal Project",
     period: "May 2026",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "Framer Motion", "Google Places API", "Upstash Redis", "Playwright", "Lottie", "Tally", "PWA", "Vercel"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "Framer Motion", "Lottie", "Google Places API", "Upstash Redis", "Tally", "Playwright", "PWA", "Vercel"],
     highlights: [
       "Built and shipped a GPS-based restaurant picker PWA with a custom design system, 3 interactive game modes with Framer Motion animations, Lottie loading screens, server-side API proxy, E2E test suite, and dynamic OG image generation. Live at saantayokakain.today with real users. End-to-end, from architecture to deployment.",
       "Architected a server-side API proxy with strict input allowlisting, radius validation, AbortController timeouts, and a per-IP rate limiter, then identified its serverless multi-instance weakness and migrated to Upstash Redis using INCR + EXPIRE for a shared atomic counter. Added a coordinate-bucketed cache (~1km grid, 15min TTL) so nearby users share results and redundant Google API calls are eliminated.",
@@ -232,7 +234,7 @@ export const projectsData = [
     title: "BF Timesheet - Timesheet Management System",
     role: "Software Engineer Intern (Full-Stack) · Blackfort Consulting PH",
     period: "Feb 2026 - May 2026",
-    tech: [".NET 9 Web API", "Blazor WebAssembly", "Telerik UI", "Entity Framework Core", "PostgreSQL", ".NET Aspire", "Docker", "MediatR (CQRS)", "Azure DevOps"],
+    tech: [".NET 9 Web API", "Blazor WebAssembly", "MediatR (CQRS)", "Telerik UI", "Entity Framework Core", "PostgreSQL", ".NET Aspire", "Docker", "Azure DevOps"],
     highlights: [
       "Contributed to an active enterprise-scale timesheet and HR system as a full-stack intern, navigating a Clean Architecture codebase with CQRS, MediatR, and Blazor WebAssembly alongside senior engineers across multiple professional roles",
       "Resolved bug tickets across the Blazor WebAssembly client and ASP.NET Core Web API backend, reading and adapting to the team's established code style and architecture patterns to deliver fixes within sprint estimates",
@@ -248,7 +250,7 @@ export const projectsData = [
     title: "Blackfort Internal Projects - Human Milk Bank Project & BF Website Revamp",
     role: "Software Engineer Intern (Full-Stack) · Blackfort Consulting PH",
     period: "April - May 2026",
-    tech: ["Blazor WebAssembly", "ASP.NET Core", "Entity Framework Core", "MediatR (CQRS)", "Next.js", "TypeScript", "Strapi v5", "GraphQL", "Tailwind CSS", "Framer Motion", "GSAP", "Azure DevOps"],
+    tech: ["ASP.NET Core", "Blazor WebAssembly", "MediatR (CQRS)", "Entity Framework Core", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "GraphQL", "Strapi v5", "Azure DevOps"],
     highlights: [
       "Resolved bug tickets across HMBITS (Human Milk Bank Information Tracking System), an active healthcare platform managing the end-to-end lifecycle of donor milk from registration and serological clearance through pasteurization, barcode-labeled inventory, and neonatal dispensing, built on Blazor WebAssembly and ASP.NET Core 8 with CQRS/MediatR and dual-database EF Core support for both MySQL and SQL Server.",
       "Navigated a multi-project healthcare codebase with compliance-grade audit trailing across both the Web API and Identity Server, multi-bank role-based access control enforced through custom policy handlers, and hardware integrations for ZPL barcode label printing to Zebra printers in a cloud environment.",
@@ -263,7 +265,7 @@ export const projectsData = [
     title: "StudAI - AI-Driven Study Buddy",
     role: "Full-Stack Developer · Capstone Project",
     period: "Aug - Dec 2025",
-    tech: ["ReactJS", "Node.js", "Express.js", "MySQL", "Tailwind CSS", "Firebase", "DigitalOcean", "GitHub"],
+    tech: ["ReactJS", "Tailwind CSS", "Node.js", "Express.js", "MySQL", "Firebase", "DigitalOcean", "GitHub"],
     highlights: [
       "Built a complete quiz platform covering manual creation, AI-powered quiz generation from note content, four question types including matching with partial credit, 6-digit share codes with cross-user import, unified leaderboards across original and imported quiz copies via shared quiz ID, and server-side scoring with daily cap enforcement",
       "Implemented adaptive difficulty mode that dynamically reorders the question queue mid-quiz based on rolling accuracy every 2 questions, with difficulty-weighted scoring (Easy=1, Medium=2, Hard=3) and the full adaptive journey recorded per attempt for review",
@@ -292,7 +294,7 @@ export const projectsData = [
     title: "Star Coloroof - Roofing Products E-Commerce Platform",
     role: "Full-Stack Developer",
     period: "Dec 2025",
-    tech: ["ReactJS", "React Router v7", "Node.js", "Express", "Nodemailer", "Tailwind CSS", "Framer Motion", "Axios", "GitHub"],
+    tech: ["ReactJS", "React Router v7", "Tailwind CSS", "Framer Motion", "Axios", "Node.js", "Express", "Nodemailer", "GitHub"],
     highlights: [
       "Built a multi-page React application for a real construction materials supplier, defended as an academic final requirement, with full client-side routing using React Router v7, implementing protected admin routes with a custom AuthContext, useContext, and ProtectedRoute pattern that redirects unauthenticated users back to their intended destination after login",
       "Applied core React patterns throughout including useState for local UI state, useEffect with cleanup functions for event listeners and timers, useRef for click-outside modal detection, lifting state up between parent and child components, and controlled form inputs with inline validation",
@@ -308,7 +310,7 @@ export const projectsData = [
     title: "Barangay 24/7 - Digital Barangay Management Platform",
     role: "Full-Stack Developer",
     period: "Dec 2025",
-    tech: ["Laravel", "MySQL", "Bootstrap", "DigitalOcean", "GitHub"],
+    tech: ["Laravel", "Bootstrap", "MySQL", "DigitalOcean", "GitHub"],
     highlights: [
       "Built a role-based access control system with three user tiers (admin, employee, resident) using Laravel middleware and route grouping, applying authentication and authorization patterns in a real multi-user application context",
       "Designed and managed database layer using Laravel migrations, Eloquent ORM, and seeders across 7 models and 15 migrations, implementing soft deletes for record archiving and relational data modeling for a government use case",
@@ -329,7 +331,7 @@ export const projectsData = [
     title: "HR Payroll Management System - FAST Laboratories",
     role: "Front-End Developer & Software QA · Software Engineering Final Requirement",
     period: "Sep 2024 - May 2025",
-    tech: ["AngularJS", "ASP.NET MVC", "MySQL", "HTML5", "CSS", "GitHub"],
+    tech: ["AngularJS", "HTML5", "CSS", "ASP.NET MVC", "MySQL", "GitHub"],
     highlights: [
       "Built and defended the payroll management interface as a Software Engineering final requirement for a real company client (FAST Laboratories), developing employee record views, salary display modules, and payslip report screens using AngularJS and ASP.NET MVC, directly addressing the client's critical HR issues including inconsistent records, salary miscalculations, and processing delays",
       "Designed entity-relationship diagrams and class diagrams during the system planning phase, translating business requirements into a structured data model before development",
@@ -357,7 +359,7 @@ export const projectsData = [
     title: "Viva La Vigan - Tourism & Cultural Heritage Platform",
     role: "Full-Stack Developer",
     period: "2024",
-    tech: ["C#", "ASP.NET MVC", "Entity Framework", "AngularJS", "Materialize CSS", "MySQL", "GitHub",],
+    tech: ["C#", "ASP.NET MVC", "AngularJS", "Materialize CSS", "Entity Framework", "MySQL", "GitHub"],
     highlights: [
       "Built a multi-role blogging and content management platform using ASP.NET MVC and AngularJS, with three access tiers (User, Writer, Admin) each routed to their own dashboard, views, and business logic, with Materialize CSS for the responsive UI",
       "Designed the data layer using Entity Framework Code-First with segregated DbContexts per domain (users, blogs, comments) and kept data responsibilities separated across bounded contexts",
