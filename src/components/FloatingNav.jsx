@@ -11,7 +11,7 @@ const SUGGESTIONS = [
   'How can I hire you?',
 ];
 
-const iconButton = 'group relative w-11 h-11 flex-shrink-0 rounded-full flex items-center justify-center text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white';
+const iconButton = 'group relative w-11 h-11 max-[400px]:w-9 max-[400px]:h-9 flex-shrink-0 rounded-full flex items-center justify-center text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white';
 const tooltip = 'pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2 py-1 rounded-md bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-semibold whitespace-nowrap opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-150 shadow-md';
 const SPRING = 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
 
@@ -149,9 +149,9 @@ const FloatingNav = ({ chatOpen, onChatToggle, onAsk }) => {
                 onChange={(e) => setQuestion(e.target.value)}
                 maxLength={500}
                 aria-label="Ask my AI about my work"
-                placeholder="Ask AI about my work…"
+                placeholder="Ask about me…"
                 // 16px stops iOS from zooming in on focus
-                className="flex-1 min-w-0 h-10 bg-transparent outline-none text-base text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400"
+                className="flex-1 min-w-0 h-10 bg-transparent outline-none text-base placeholder:text-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400"
               />
               <button
                 type="submit"
@@ -166,7 +166,7 @@ const FloatingNav = ({ chatOpen, onChatToggle, onAsk }) => {
 
           {/* Divider */}
           <div
-            className="w-px h-6 flex-shrink-0 bg-gray-300 dark:bg-gray-800 mx-1 transition-all duration-500"
+            className="w-px h-6 flex-shrink-0 max-[400px]:hidden bg-gray-300 dark:bg-gray-800 mx-1 transition-all duration-500"
             style={{ opacity: activeIcon !== null ? 0.2 : 0.5, transform: activeIcon !== null ? 'scaleY(0.7)' : 'scaleY(1)' }}
           />
 

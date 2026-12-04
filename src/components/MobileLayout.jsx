@@ -65,18 +65,18 @@ const HeroScreen = ({ onScrollDown }) => {
         <p className="text-white/70 text-xs tracking-widest uppercase mb-1.5" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>{heroData.tagline}</p>
 
         {/* Name */}
-        <h1 className="text-6xl font-extrabold text-white leading-[1.05] tracking-tight mb-3" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+        <h1 className="font-extrabold text-white leading-[1.05] tracking-tight mb-3 [@media(max-height:700px)]:mb-2" style={{ fontSize: 'clamp(2.25rem, min(14.5vw, 7.2svh), 3.75rem)', textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
           Vince Carl<br />Viaña
         </h1>
 
         {/* Role */}
-        <div className="mb-4">
+        <div className="mb-4 [@media(max-height:700px)]:mb-2">
           <p className="text-lg font-bold text-white leading-tight tracking-tight">Full-Stack Developer</p>
           <p className="text-xs text-white/70 mt-0.5 font-medium">Web · Mobile · QA</p>
         </div>
 
         {/* Edu + CV row */}
-        <div className="flex flex-col gap-3 mb-5 pt-3 border-t border-white/10">
+        <div className="flex flex-col gap-3 mb-5 pt-3 border-t border-white/10 [@media(max-height:700px)]:gap-2 [@media(max-height:700px)]:mb-3">
           <div>
             <p className="text-white/70 text-xs leading-snug mb-0.5">{heroData.education}</p>
             <p className="text-white/80 text-xs font-semibold leading-snug">{heroData.university}</p>
@@ -111,7 +111,7 @@ const HeroScreen = ({ onScrollDown }) => {
           transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
           aria-label="Scroll down"
         >
-          <div className="w-px h-6 bg-gradient-to-b from-transparent to-white/40 rounded-full" />
+          <div className="w-px h-6 [@media(max-height:700px)]:h-3 bg-gradient-to-b from-transparent to-white/40 rounded-full" />
           <span className="text-xs tracking-widest uppercase font-medium">swipe up</span>
         </motion.button>
       </motion.div>
