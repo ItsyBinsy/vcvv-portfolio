@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
+import { useState, useEffect, lazy, Suspense } from 'react';
+import { motion } from 'framer-motion';
 import { MdDownload, MdArrowOutward, MdWorkOutline, MdCode, MdVerified, MdAlternateEmail, MdLocationOn } from 'react-icons/md';
 import { RiFacebookLine, RiLinkedinLine } from 'react-icons/ri';
 import { LuGithub } from 'react-icons/lu';
@@ -37,8 +37,9 @@ const Panel = ({ id, children, className = '', onClick, role, tabIndex, hoveredP
         y: isHovered ? -3 : 0,
       }}
       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      onMouseEnter={() => setHoveredPanel?.(id)}
-      onMouseLeave={() => setHoveredPanel?.(null)}
+      // Mouse only: a tap fires an enter with no matching leave, leaving cards stuck faded
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHoveredPanel?.(id)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setHoveredPanel?.(null)}
       onClick={onClick}
       role={role}
       tabIndex={tabIndex}
@@ -69,27 +70,7 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
   const { isDarkMode } = useDarkMode();
   const manilaTime = useManilaTime();
 
-  const scrollProgress = useMotionValue(0);
-  const heroScale = useTransform(scrollProgress, [0, 1], [1, 0.96]);
-  const heroOpacity = useTransform(scrollProgress, [0, 1], [1, 0.65]);
-
-  useEffect(() => {
-    let ticking = false;
-    const onScroll = ({ progress }) => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          scrollProgress.set(Math.min(progress * 3, 1));
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    window.__lenis?.on('scroll', onScroll);
-    return () => window.__lenis?.off('scroll', onScroll);
-  }, [scrollProgress]);
-
   return (
-    <motion.div className="h-full" style={{ scale: heroScale, opacity: heroOpacity, transformOrigin: 'center center' }}>
     <Panel id="hero" hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} className="!p-0 relative overflow-hidden">
       {/* Full-bleed photo */}
       <div className="absolute inset-0">
@@ -193,7 +174,6 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
         </span>
       </div>
     </Panel>
-    </motion.div>
   );
 };
 
@@ -469,6 +449,12 @@ function App() {
   const layoutSize = useLayoutSize();
   useCursorSpotlight();
 
+  // The dashboard stops receiving pointer events under a modal, so clear the hover first
+  const openModal = (setOpen) => {
+    setHoveredPanel(null);
+    setOpen(true);
+  };
+
   const anyModalOpen = isProjectsOpen || isSkillsOpen || isCertsOpen;
   useEffect(() => {
     if (anyModalOpen) {
@@ -518,16 +504,16 @@ function App() {
         <div className="flex-1 h-full flex flex-col" style={{ gap: 'clamp(8px,1vw,12px)' }}>
           {/* Projects — right column wave */}
           <FadeIn delay={0.2}>
-            <TabletProjectsPanel onOpenModal={() => setIsProjectsOpen(true)} />
+            <TabletProjectsPanel onOpenModal={() => openModal(setIsProjectsOpen)} />
           </FadeIn>
 
           {/* Skills + Certs */}
           <div className="flex-1 grid grid-cols-2 min-h-0" style={{ gap: 'clamp(8px,1vw,12px)' }}>
             <FadeIn delay={0.28} className="h-full">
-              <SkillsPanel onOpenModal={() => setIsSkillsOpen(true)} hoveredPanel={null} setHoveredPanel={null} />
+              <SkillsPanel onOpenModal={() => openModal(setIsSkillsOpen)} hoveredPanel={null} setHoveredPanel={null} />
             </FadeIn>
             <FadeIn delay={0.34} className="h-full">
-              <CertsPanel onOpenModal={() => setIsCertsOpen(true)} hoveredPanel={null} setHoveredPanel={null} />
+              <CertsPanel onOpenModal={() => openModal(setIsCertsOpen)} hoveredPanel={null} setHoveredPanel={null} />
             </FadeIn>
           </div>
 
@@ -542,11 +528,11 @@ function App() {
       {/* Desktop dashboard (1024px+) */}
       {layoutSize === 'desktop' && (
       <div
-        className="p-5 lg:p-6"
+        className="p-5 lg:p-6 flex items-center"
         style={{ height: '100vh', paddingBottom: '112px', overflow: 'hidden', pointerEvents: anyModalOpen ? 'none' : 'auto' }}
       >
         <div
-          className="w-full max-w-5xl mx-auto h-full grid gap-2.5"
+          className="w-full max-w-5xl xl:max-w-7xl mx-auto h-full max-h-[600px] grid gap-2.5"
           style={{
             gridTemplateColumns: '1fr 2fr',
             gridTemplateRows: '1fr 200px',
@@ -563,7 +549,7 @@ function App() {
           <div style={{ gridColumn: '2', gridRow: '1' }} className="min-h-0">
             <FadeIn delay={0.2} className="h-full">
               <ProjectsPanel
-                onOpenModal={() => setIsProjectsOpen(true)}
+                onOpenModal={() => openModal(setIsProjectsOpen)}
                 hoveredPanel={hoveredPanel}
                 setHoveredPanel={setHoveredPanel}
               />
@@ -574,10 +560,10 @@ function App() {
           <div style={{ gridColumn: '2', gridRow: '2' }}>
             <div className="grid grid-cols-3 gap-2.5 h-full">
               <FadeIn delay={0.28} className="h-full">
-                <SkillsPanel onOpenModal={() => setIsSkillsOpen(true)} hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} />
+                <SkillsPanel onOpenModal={() => openModal(setIsSkillsOpen)} hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} />
               </FadeIn>
               <FadeIn delay={0.34} className="h-full">
-                <CertsPanel onOpenModal={() => setIsCertsOpen(true)} hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} />
+                <CertsPanel onOpenModal={() => openModal(setIsCertsOpen)} hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} />
               </FadeIn>
               <FadeIn delay={0.4} className="h-full">
                 <ContactPanel hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} />

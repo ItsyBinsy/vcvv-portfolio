@@ -152,7 +152,7 @@ Design & QA: Figma, Adobe Photoshop, UI/UX Design, Manual Testing, Cross-browser
    - Designed and built AI evaluation suite using DeepEval framework with GPT-3.5-turbo as LLM judge across 9 test cases
    - Tech Stack: ReactJS, Node.js, Express.js, MySQL, Tailwind CSS, Firebase, DigitalOcean, GitHub
    - Role: Full-Stack Developer · Capstone Project · Aug - Dec 2025
-   - Live: https://studai.dev/
+   - GitHub: https://github.com/npsangco/StudAI
 
 6. **Star Coloroof** - Roofing Products E-Commerce Platform
    - Built online storefront with product catalog, detailed specifications, shopping cart, and booking system

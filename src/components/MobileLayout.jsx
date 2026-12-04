@@ -1,11 +1,12 @@
 import { useRef, useState, useEffect } from 'react';
 import ImageWithSkeleton from './ImageWithSkeleton';
 import { motion } from 'framer-motion';
-import { MdDownload, MdKeyboardArrowDown, MdVerified, MdAlternateEmail, MdArrowOutward, MdOpenInNew, MdLock, MdCode, MdPhone, MdChevronLeft, MdChevronRight } from 'react-icons/md';
+import { MdDownload, MdKeyboardArrowDown, MdVerified, MdAlternateEmail, MdArrowOutward, MdOpenInNew, MdLock, MdCode, MdPhone } from 'react-icons/md';
 import { SiGmail, SiGithub } from 'react-icons/si';
 import { RiFacebookLine, RiLinkedinLine } from 'react-icons/ri';
 import { LuGithub } from 'react-icons/lu';
 import BottomSheet from './BottomSheet';
+import Slideshow from './Slideshow';
 import { heroData, projectsData, skillsData, certificationsData, contactData } from '../utils/data';
 import { useManilaTime } from '../hooks/useManilaTime';
 import { iconMap } from '../utils/iconMap';
@@ -148,36 +149,11 @@ const HeroScreen = ({ onScrollDown }) => {
 const ProjectDetail = ({ project, onClose }) => {
   const imgs = project.images?.length ? project.images : [];
   const useContain = !!project.useContain;
-  const [imgIndex, setImgIndex] = useState(0);
-
   return (
     <div className="pb-8">
       {imgs.length > 0 && (
         <div className="relative bg-gray-100 dark:bg-black" style={{ aspectRatio: useContain ? '16/9' : '16/7' }}>
-          <ImageWithSkeleton
-            src={imgs[imgIndex]}
-            alt=""
-            className={`w-full h-full ${useContain ? 'object-contain' : 'object-cover object-top'}`}
-            containerClassName="w-full h-full"
-          />
-          {imgs.length > 1 && (
-            <>
-              <button onClick={() => setImgIndex((imgIndex - 1 + imgs.length) % imgs.length)}
-                className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white">
-                <MdChevronLeft className="w-4 h-4" />
-              </button>
-              <button onClick={() => setImgIndex((imgIndex + 1) % imgs.length)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white">
-                <MdChevronRight className="w-4 h-4" />
-              </button>
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 px-2 py-1 rounded-full bg-black/30 backdrop-blur-sm">
-                {imgs.map((_, i) => (
-                  <button key={i} onClick={() => setImgIndex(i)}
-                    className={`rounded-full transition-all duration-200 ${i === imgIndex ? 'w-4 h-1.5 bg-white' : 'w-1.5 h-1.5 bg-white/50'}`} />
-                ))}
-              </div>
-            </>
-          )}
+          <Slideshow key={project.title} images={imgs} alt={project.title} useContain={useContain} />
         </div>
       )}
 

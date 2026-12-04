@@ -2,27 +2,17 @@ import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '../components/ui/dialog';
 import { Badge } from '../components/ui/badge';
 import { projectsData } from '../utils/data';
-import { MdWorkOutline, MdOpenInNew, MdLock, MdArrowForwardIos, MdChevronLeft, MdChevronRight } from 'react-icons/md';
+import { MdWorkOutline, MdOpenInNew, MdLock, MdArrowForwardIos } from 'react-icons/md';
 import { SiGithub } from 'react-icons/si';
 import ImageWithSkeleton from '../components/ImageWithSkeleton';
+import Slideshow from '../components/Slideshow';
 
 const Projects = ({ defaultOpen = false, onModalClose } = {}) => {
   const [isModalOpen, setIsModalOpen] = useState(defaultOpen);
   const handleModalChange = (open) => { setIsModalOpen(open); if (!open) onModalClose?.(); };
   const [selectedProject, setSelectedProject] = useState(projectsData[0]);
-  const [imgIndex, setImgIndex] = useState(0);
 
   const getImages = (project) => project.images?.length ? project.images : [project.image].filter(Boolean);
-
-  // Preload next image in gallery
-  useEffect(() => {
-    if (!selectedProject) return;
-    const imgs = getImages(selectedProject);
-    if (imgs.length <= 1) return;
-    const next = imgs[(imgIndex + 1) % imgs.length];
-    const img = new Image();
-    img.src = next;
-  }, [imgIndex, selectedProject]);
 
   // Preload all first images when modal opens
   useEffect(() => {
@@ -33,10 +23,7 @@ const Projects = ({ defaultOpen = false, onModalClose } = {}) => {
     });
   }, [isModalOpen]);
 
-  const selectProject = (project) => {
-    setSelectedProject(project);
-    setImgIndex(0);
-  };
+  const selectProject = (project) => setSelectedProject(project);
 
   if (!projectsData?.length) return null;
 
@@ -101,38 +88,7 @@ const Projects = ({ defaultOpen = false, onModalClose } = {}) => {
                   const useContain = !!selectedProject.useContain;
                   return (
                     <div className="flex-shrink-0 relative overflow-hidden border-b border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-black" style={{ height: useContain ? '250px' : '200px' }}>
-                      <ImageWithSkeleton
-                        key={imgs[imgIndex]}
-                        src={imgs[imgIndex]}
-                        alt={`${selectedProject.title} screenshot ${imgIndex + 1}`}
-                        className={`w-full h-full transition-opacity duration-200 ${useContain ? 'object-contain' : 'object-cover object-top'}`}
-                        containerClassName="absolute inset-0"
-                      />
-                      {imgs.length > 1 && (
-                        <>
-                          <button
-                            onClick={() => setImgIndex((imgIndex - 1 + imgs.length) % imgs.length)}
-                            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/60 transition-colors"
-                          >
-                            <MdChevronLeft className="w-4 h-4" />
-                          </button>
-                          <button
-                            onClick={() => setImgIndex((imgIndex + 1) % imgs.length)}
-                            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/60 transition-colors"
-                          >
-                            <MdChevronRight className="w-4 h-4" />
-                          </button>
-                          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 z-10 px-2 py-1 rounded-full bg-black/30 backdrop-blur-sm">
-                            {imgs.map((_, i) => (
-                              <button
-                                key={i}
-                                onClick={() => setImgIndex(i)}
-                                className={`rounded-full transition-all duration-200 ${i === imgIndex ? 'w-4 h-1.5 bg-white' : 'w-1.5 h-1.5 bg-white/50'}`}
-                              />
-                            ))}
-                          </div>
-                        </>
-                      )}
+                      <Slideshow key={selectedProject.title} images={imgs} alt={selectedProject.title} useContain={useContain} />
                     </div>
                   );
                 })()}
