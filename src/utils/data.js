@@ -489,29 +489,12 @@ export const contactData = {
       buttonText: "Send Email",
     },
     {
-      type: "phone",
-      icon: "MdPhone",
-      label: "Phone",
-      value: "+63 938 472 9243",
-      link: "tel:+639384729243",
-      buttonText: "Call Me",
-    },
-    {
-      type: "social",
-      icon: "MdShare",
-      label: "Socials",
-      socials: [
-        {
-          name: "Facebook",
-          icon: "RiFacebookLine",
-          link: "https://www.facebook.com/vincecvv",
-        },
-        {
-          name: "LinkedIn",
-          icon: "RiLinkedinLine",
-          link: "https://www.linkedin.com/in/vincecvv/",
-        },
-      ],
+      type: "linkedin",
+      icon: "RiLinkedinLine",
+      label: "LinkedIn",
+      value: "linkedin.com/in/vincecvv",
+      link: "https://www.linkedin.com/in/vincecvv/",
+      buttonText: "Connect",
     },
   ],
 };

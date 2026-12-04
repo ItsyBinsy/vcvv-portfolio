@@ -1,7 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { MdDownload, MdArrowOutward, MdWorkOutline, MdCode, MdVerified, MdAlternateEmail, MdLocationOn } from 'react-icons/md';
-import { RiFacebookLine, RiLinkedinLine } from 'react-icons/ri';
 import { useCursorSpotlight } from './hooks/useCursorSpotlight';
 import { heroData, projectsData, skillsData, certificationsData, contactData } from './utils/data';
 import { iconMap } from './utils/iconMap';
@@ -352,47 +351,23 @@ const ContactPanel = ({ hoveredPanel, setHoveredPanel }) => (
       <PanelLabel>Contact</PanelLabel>
     </div>
     <div className="flex flex-col gap-2 flex-1">
-      <a
-        href={contactData.methods[0].link}
-        className="group flex items-center justify-between px-2.5 py-2 rounded-lg bg-gray-50 dark:bg-white/4 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 border border-gray-100 dark:border-white/6 transition-all duration-200"
-      >
-        <div>
-          <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Email</p>
-          <p className="text-xs font-semibold text-gray-700 dark:text-gray-300 group-hover:text-yellow-700 dark:group-hover:text-yellow-400 transition-colors truncate">
-            {contactData.methods[0].value}
-          </p>
-        </div>
-        <MdArrowOutward className="w-3 h-3 text-gray-500 dark:text-gray-400 group-hover:text-amber-600 dark:group-hover:text-yellow-500 transition-colors flex-shrink-0" />
-      </a>
-      <a
-        href={contactData.methods[1].link}
-        className="group flex items-center justify-between px-2.5 py-2 rounded-lg bg-gray-50 dark:bg-white/4 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 border border-gray-100 dark:border-white/6 transition-all duration-200"
-      >
-        <div>
-          <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Phone</p>
-          <p className="text-xs font-semibold text-gray-700 dark:text-gray-300 group-hover:text-yellow-700 dark:group-hover:text-yellow-400 transition-colors">
-            {contactData.methods[1].value}
-          </p>
-        </div>
-        <MdArrowOutward className="w-3 h-3 text-gray-500 dark:text-gray-400 group-hover:text-amber-600 dark:group-hover:text-yellow-500 transition-colors flex-shrink-0" />
-      </a>
-      <div className="grid grid-cols-2 gap-1.5 mt-auto">
-        {contactData.methods[2]?.socials?.map(social => {
-          const Icon = social.icon === 'RiFacebookLine' ? RiFacebookLine : RiLinkedinLine;
-          return (
-            <a
-              key={social.name}
-              href={social.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={social.name}
-              className="flex items-center justify-center px-2 py-1.5 rounded-lg bg-gray-50 dark:bg-white/4 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 border border-gray-100 dark:border-white/6 text-gray-500 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-all duration-200"
-            >
-              <Icon className="w-4 h-4" />
-            </a>
-          );
-        })}
-      </div>
+      {contactData.methods.map(method => (
+        <a
+          key={method.type}
+          href={method.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex flex-1 items-center justify-between px-2.5 py-2 rounded-lg bg-gray-50 dark:bg-white/4 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 border border-gray-100 dark:border-white/6 transition-all duration-200"
+        >
+          <div className="min-w-0">
+            <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">{method.label}</p>
+            <p className="text-xs font-semibold text-gray-700 dark:text-gray-300 group-hover:text-yellow-700 dark:group-hover:text-yellow-400 transition-colors truncate">
+              {method.value}
+            </p>
+          </div>
+          <MdArrowOutward className="w-3 h-3 text-gray-500 dark:text-gray-400 group-hover:text-amber-600 dark:group-hover:text-yellow-500 transition-colors flex-shrink-0" />
+        </a>
+      ))}
     </div>
   </Panel>
 );

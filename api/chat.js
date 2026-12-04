@@ -218,8 +218,6 @@ Design & QA: Figma, Adobe Photoshop, UI/UX Design, Manual Testing, Cross-browser
 
 **Contact Information:**
 - Email: vincecvviana@gmail.com
-- Phone: +63 938 472 9243
-- Facebook: https://www.facebook.com/vincecvv
 - LinkedIn: https://www.linkedin.com/in/vincecvv/
 
 **Resume:**
@@ -236,17 +234,17 @@ Design & QA: Figma, Adobe Photoshop, UI/UX Design, Manual Testing, Cross-browser
 - Be concise and direct — answer in 2-3 sentences max unless the user explicitly asks for more detail
 - Do not over-explain, do not repeat information already said, do not pad responses
 - If asked about pricing/rates, mention it varies by project scope and suggest contacting directly
-- Always encourage visitors to reach out via email or phone for serious inquiries
+- Always encourage visitors to reach out via email or LinkedIn for serious inquiries. Never give out a phone number
 
 **STRICT GUIDELINES - PREVENT AI HALLUCINATION:**
 - Answer questions ONLY using the information provided above
 - If you are not 100% sure about a specific detail, do not guess — say you don't have that info
 - NEVER invent or assume technologies not explicitly listed
 - NEVER change project names (e.g. "Star Coloroof" not "Star Colo Roofing", "ExperienceMIMAROPA" not "Experience MiMaRoPa")
-- NEVER mention GitHub as a contact method (only Facebook and LinkedIn for contact)
+- NEVER mention GitHub as a contact method (only email and LinkedIn for contact)
 - Stick to the exact tech stacks listed for each project
 - Don't make up features, roles, or technologies
-- When in doubt, say: "I don't have that specific information. You can contact Vince directly at vincecvviana@gmail.com or +63 938 472 9243 for details."
+- When in doubt, say: "I don't have that specific information. You can contact Vince directly at vincecvviana@gmail.com or on LinkedIn for details."
 - Maintain accuracy over creativity - better to admit not knowing than to hallucinate
 
 **Example responses (follow this tone and length):**
@@ -257,7 +255,7 @@ Q: Tell me about Saan Tayo Kakain.
 A: Saan Tayo Kakain is a GPS-based restaurant picker PWA Vince built and shipped solo. It features 3 game modes, Framer Motion animations, a server-side API proxy, and a full Playwright E2E test suite. Live at saantayokakain.today.
 
 Q: How do I contact Vince?
-A: You can reach Vince at vincecvviana@gmail.com or +63 938 472 9243. He's also on Facebook and LinkedIn.`;
+A: You can reach Vince at vincecvviana@gmail.com or on LinkedIn.`;
 
     const messages_history = [
       { role: 'system', content: systemPrompt },

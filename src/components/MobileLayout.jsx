@@ -1,9 +1,9 @@
 import { useRef, useState, useEffect } from 'react';
 import ImageWithSkeleton from './ImageWithSkeleton';
 import { motion } from 'framer-motion';
-import { MdDownload, MdKeyboardArrowDown, MdVerified, MdAlternateEmail, MdArrowOutward, MdOpenInNew, MdLock, MdCode, MdPhone } from 'react-icons/md';
+import { MdDownload, MdKeyboardArrowDown, MdVerified, MdAlternateEmail, MdArrowOutward, MdOpenInNew, MdLock, MdCode } from 'react-icons/md';
 import { SiGmail, SiGithub } from 'react-icons/si';
-import { RiFacebookLine, RiLinkedinLine } from 'react-icons/ri';
+import { RiLinkedinLine } from 'react-icons/ri';
 import BottomSheet from './BottomSheet';
 import Slideshow from './Slideshow';
 import { heroData, projectsData, skillsData, certificationsData, contactData } from '../utils/data';
@@ -366,42 +366,29 @@ const CertsContent = () => {
 };
 
 /* ─── Contact sheet content ──────────────────────────── */
+const contactStyles = {
+  email: { Icon: SiGmail, box: 'bg-red-50 dark:bg-red-900/20', color: 'text-red-500' },
+  linkedin: { Icon: RiLinkedinLine, box: 'bg-sky-50 dark:bg-sky-900/20', color: 'text-sky-600' },
+};
+
 const ContactContent = () => (
   <div className="px-5 py-4 flex flex-col gap-3">
-    <a href={contactData.methods[0].link}
-      className="group flex items-center gap-3 px-4 py-4 rounded-xl border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-white/3 active:scale-[0.98] transition-transform">
-      <div className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center flex-shrink-0">
-        <SiGmail className="w-4 h-4 text-red-500" />
-      </div>
-      <div className="flex-1 min-w-0">
-        <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-0.5">Email</p>
-        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 truncate">{contactData.methods[0].value}</p>
-      </div>
-      <MdArrowOutward className="w-4 h-4 text-gray-500 dark:text-gray-400 group-active:text-yellow-500 transition-colors flex-shrink-0" />
-    </a>
-    <a href={contactData.methods[1].link}
-      className="group flex items-center gap-3 px-4 py-4 rounded-xl border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-white/3 active:scale-[0.98] transition-transform">
-      <div className="w-9 h-9 rounded-xl bg-green-50 dark:bg-green-900/20 flex items-center justify-center flex-shrink-0">
-        <MdPhone className="w-4 h-4 text-green-500" />
-      </div>
-      <div className="flex-1 min-w-0">
-        <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-0.5">Phone</p>
-        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">{contactData.methods[1].value}</p>
-      </div>
-      <MdArrowOutward className="w-4 h-4 text-gray-500 dark:text-gray-400 group-active:text-yellow-500 transition-colors flex-shrink-0" />
-    </a>
-    <div className="grid grid-cols-2 gap-2">
-      {contactData.methods[2]?.socials?.map(social => {
-        const Icon = social.icon === 'RiFacebookLine' ? RiFacebookLine : RiLinkedinLine;
-        return (
-          <a key={social.name} href={social.link} target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-white/3 text-gray-600 dark:text-gray-400 active:scale-[0.98] transition-transform">
-            <Icon className="w-4 h-4" />
-            <span className="text-xs font-semibold">{social.name}</span>
-          </a>
-        );
-      })}
-    </div>
+    {contactData.methods.map(method => {
+      const { Icon, box, color } = contactStyles[method.type];
+      return (
+        <a key={method.type} href={method.link} target="_blank" rel="noopener noreferrer"
+          className="group flex items-center gap-3 px-4 py-4 rounded-xl border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-white/3 active:scale-[0.98] transition-transform">
+          <div className={`w-9 h-9 rounded-xl ${box} flex items-center justify-center flex-shrink-0`}>
+            <Icon className={`w-4 h-4 ${color}`} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-0.5">{method.label}</p>
+            <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 truncate">{method.value}</p>
+          </div>
+          <MdArrowOutward className="w-4 h-4 text-gray-500 dark:text-gray-400 group-active:text-yellow-500 transition-colors flex-shrink-0" />
+        </a>
+      );
+    })}
   </div>
 );
 
@@ -479,8 +466,6 @@ const folderDefs = [
       <div className="grid grid-cols-2 gap-1 w-full h-full">
         {[
           { Icon: SiGmail, className: 'text-red-400' },
-          { Icon: MdPhone, className: 'text-green-400' },
-          { Icon: RiFacebookLine, className: 'text-blue-500' },
           { Icon: RiLinkedinLine, className: 'text-sky-600' },
         ].map(({ Icon, className }, i) => (
           <div key={i} className="flex items-center justify-center">

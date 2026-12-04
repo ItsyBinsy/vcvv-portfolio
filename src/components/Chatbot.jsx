@@ -80,7 +80,7 @@ const Chatbot = ({ isOpen, onClose, ask }) => {
           return "You're asking fast! Please wait a moment before continuing.";
         }
         const err = await response.json();
-        return err.error || "Having trouble connecting. Reach Vince at vincecvviana@gmail.com or +63 938 472 9243.";
+        return err.error || "Having trouble connecting. Reach Vince at vincecvviana@gmail.com.";
       }
       const data = await response.json();
       return data.message;
