@@ -3,8 +3,20 @@ import { MdClose, MdSend, MdContentCopy, MdCheck, MdRemove } from 'react-icons/m
 import { RiRobot2Line } from 'react-icons/ri';
 import ReactMarkdown from 'react-markdown';
 
-const Chatbot = ({ isOpen, onClose }) => {
-  const [messages, setMessages] = useState([]);
+// Saved history, or the greeting for a first visit. Read before the first render
+// so a question passed in on mount is sent with the right history.
+const loadHistory = () => {
+  const saved = localStorage.getItem('chatHistory');
+  if (saved) return JSON.parse(saved);
+  return [{
+    type: 'bot',
+    text: "Hi! I'm Vince's AI assistant. Ask me anything about his skills, projects, or experience.",
+    timestamp: new Date().toISOString(),
+  }];
+};
+
+const Chatbot = ({ isOpen, onClose, ask }) => {
+  const [messages, setMessages] = useState(loadHistory);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [error, setError] = useState(null);
@@ -15,6 +27,7 @@ const Chatbot = ({ isOpen, onClose }) => {
   const [lastMessageTime, setLastMessageTime] = useState(0);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+  const askedRef = useRef(null);
 
   const quickReplies = [
     { text: "Skills", query: "What are your technical skills?" },
@@ -22,19 +35,6 @@ const Chatbot = ({ isOpen, onClose }) => {
     { text: "Contact", query: "How can I contact you?" },
     { text: "Resume", query: "How do I get your resume?" },
   ];
-
-  useEffect(() => {
-    const saved = localStorage.getItem('chatHistory');
-    if (saved) {
-      setMessages(JSON.parse(saved));
-    } else {
-      setMessages([{
-        type: 'bot',
-        text: "Hi! I'm Vince's AI assistant. Ask me anything about his skills, projects, or experience.",
-        timestamp: new Date().toISOString(),
-      }]);
-    }
-  }, []);
 
   useEffect(() => {
     if (messages.length > 0) localStorage.setItem('chatHistory', JSON.stringify(messages));
@@ -113,6 +113,16 @@ const Chatbot = ({ isOpen, onClose }) => {
     setIsTyping(false);
   };
 
+  // Send a question typed into the bottom bar, once per question
+  useEffect(() => {
+    if (!ask || askedRef.current === ask.id) return;
+    askedRef.current = ask.id;
+    setTimeout(() => {
+      setIsMinimized(false);
+      handleSend(ask.text);
+    }, 0);
+  }, [ask]);
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
   };
@@ -149,7 +159,7 @@ const Chatbot = ({ isOpen, onClose }) => {
         >
           <RiRobot2Line className="text-white text-2xl" />
           {unreadCount > 0 && (
-            <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-[10px] font-bold">
+            <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
               {unreadCount}
             </div>
           )}
@@ -175,7 +185,7 @@ const Chatbot = ({ isOpen, onClose }) => {
             </div>
             <div>
               <p className="text-xs font-bold text-gray-900 dark:text-white leading-tight">Vince's Assistant</p>
-              <p className="text-[10px] text-gray-400 dark:text-gray-500 flex items-center gap-1 leading-tight">
+              <p className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 leading-tight">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block" />
                 Online
               </p>
@@ -185,20 +195,20 @@ const Chatbot = ({ isOpen, onClose }) => {
             {messages.length > 2 && (
               <button
                 onClick={() => setShowClearAlert(true)}
-                className="text-[10px] text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 px-2 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-white/6 transition-colors"
+                className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 px-2 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-white/6 transition-colors"
               >
                 Clear
               </button>
             )}
             <button
               onClick={() => setIsMinimized(true)}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/6 transition-colors"
+              className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/6 transition-colors"
             >
               <MdRemove className="text-base" />
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/6 transition-colors"
+              className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/6 transition-colors"
             >
               <MdClose className="text-base" />
             </button>
@@ -252,10 +262,10 @@ const Chatbot = ({ isOpen, onClose }) => {
                   </div>
                   {isLast && (
                     <div className={`flex items-center gap-1.5 mt-0.5 px-1 opacity-0 group-hover:opacity-100 transition-opacity duration-150 ${isUser ? 'justify-end' : 'justify-start'}`}>
-                      <span className="text-[10px] text-gray-400 dark:text-gray-600">{formatTime(msg.timestamp)}</span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">{formatTime(msg.timestamp)}</span>
                       {!isUser && (
-                        <button onClick={() => copyToClipboard(msg.text, i)} className="text-gray-300 dark:text-gray-600 hover:text-gray-500 dark:hover:text-gray-400 transition-colors">
-                          {copiedMessageId === i ? <MdCheck className="text-xs text-green-500" /> : <MdContentCopy className="text-[10px]" />}
+                        <button onClick={() => copyToClipboard(msg.text, i)} className="text-gray-500 dark:text-gray-400 hover:text-gray-500 dark:hover:text-gray-400 transition-colors">
+                          {copiedMessageId === i ? <MdCheck className="text-xs text-green-500" /> : <MdContentCopy className="text-xs" />}
                         </button>
                       )}
                     </div>
@@ -272,7 +282,7 @@ const Chatbot = ({ isOpen, onClose }) => {
                 <button
                   key={i}
                   onClick={() => handleSend(r.query)}
-                  className="px-3 py-1.5 rounded-full text-[11px] font-semibold border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:border-yellow-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-all duration-150"
+                  className="px-3 py-1.5 rounded-full text-xs font-semibold border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:border-yellow-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-all duration-150"
                 >
                   {r.text}
                 </button>
@@ -293,7 +303,7 @@ const Chatbot = ({ isOpen, onClose }) => {
 
           {/* Error */}
           {error && (
-            <p className="text-[11px] text-red-400 text-center px-2">{error}</p>
+            <p className="text-xs text-red-400 text-center px-2">{error}</p>
           )}
 
           <div ref={messagesEndRef} />
@@ -329,7 +339,7 @@ const Chatbot = ({ isOpen, onClose }) => {
         <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-white dark:bg-[#0d0d0d] border border-gray-200 dark:border-white/8 rounded-2xl shadow-2xl max-w-xs w-full p-6">
             <p className="text-sm font-bold text-gray-900 dark:text-white mb-1">Clear chat history?</p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mb-5">This cannot be undone.</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mb-5">This cannot be undone.</p>
             <div className="flex gap-2">
               <button onClick={() => setShowClearAlert(false)} className="flex-1 py-2 rounded-xl border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/4 transition-colors">
                 Cancel

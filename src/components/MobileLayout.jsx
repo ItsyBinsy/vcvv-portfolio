@@ -4,11 +4,9 @@ import { motion } from 'framer-motion';
 import { MdDownload, MdKeyboardArrowDown, MdVerified, MdAlternateEmail, MdArrowOutward, MdOpenInNew, MdLock, MdCode, MdPhone } from 'react-icons/md';
 import { SiGmail, SiGithub } from 'react-icons/si';
 import { RiFacebookLine, RiLinkedinLine } from 'react-icons/ri';
-import { LuGithub } from 'react-icons/lu';
 import BottomSheet from './BottomSheet';
 import Slideshow from './Slideshow';
 import { heroData, projectsData, skillsData, certificationsData, contactData } from '../utils/data';
-import { useManilaTime } from '../hooks/useManilaTime';
 import { iconMap } from '../utils/iconMap';
 import { useDarkMode } from '../context/DarkModeContext';
 import { Badge } from './ui/badge';
@@ -36,7 +34,6 @@ const categoryDotColors = {
 /* ─── Hero / Lockscreen ──────────────────────────────── */
 const HeroScreen = ({ onScrollDown }) => {
   const { isDarkMode } = useDarkMode();
-  const manilaTime = useManilaTime();
 
   return (
     <div className="relative w-full flex flex-col" style={{ minHeight: '100svh' }}>
@@ -54,40 +51,18 @@ const HeroScreen = ({ onScrollDown }) => {
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
       </div>
 
-      {/* Top bar — Available for Work left, PHT clock right */}
-      <div className="relative z-10 flex items-center justify-between p-5 pt-8">
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.5 }}>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/20 text-white text-[11px] font-semibold">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-400" />
-            </span>
-            Available for Work
-          </div>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.5 }}>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono tracking-wider">
-            <span className="relative flex h-1.5 w-1.5 flex-shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-400" />
-            </span>
-            Manila · {manilaTime} PHT
-          </div>
-        </motion.div>
-      </div>
-
       <div className="flex-1" />
 
       {/* Lockscreen bottom content */}
       <motion.div
         className="relative z-10 px-6"
-        style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 96px)' }}
+        style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 112px)' }}
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Tagline */}
-        <p className="text-white/70 text-[10px] tracking-widest uppercase mb-1.5" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>{heroData.tagline}</p>
+        <p className="text-white/70 text-xs tracking-widest uppercase mb-1.5" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>{heroData.tagline}</p>
 
         {/* Name */}
         <h1 className="text-6xl font-extrabold text-white leading-[1.05] tracking-tight mb-3" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
@@ -97,33 +72,33 @@ const HeroScreen = ({ onScrollDown }) => {
         {/* Role */}
         <div className="mb-4">
           <p className="text-lg font-bold text-white leading-tight tracking-tight">Full-Stack Developer</p>
-          <p className="text-xs text-white/45 mt-0.5 font-medium">Web · Mobile · QA</p>
+          <p className="text-xs text-white/70 mt-0.5 font-medium">Web · Mobile · QA</p>
         </div>
 
         {/* Edu + CV row */}
-        <div className="flex items-center justify-between gap-3 mb-5 pt-3 border-t border-white/10">
+        <div className="flex flex-col gap-3 mb-5 pt-3 border-t border-white/10">
           <div>
-            <p className="text-white/40 text-[10px] leading-snug mb-0.5">{heroData.education}</p>
+            <p className="text-white/70 text-xs leading-snug mb-0.5">{heroData.education}</p>
             <p className="text-white/80 text-xs font-semibold leading-snug">{heroData.university}</p>
           </div>
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2">
             <a
               href="/Vince_Carl_Viana_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="relative inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-yellow-500 active:scale-95 text-white text-xs font-bold overflow-hidden transition-all duration-150 before:absolute before:inset-0 before:-translate-x-full active:before:translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-transform before:duration-500"
+              className="relative flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-yellow-500 active:scale-95 text-gray-900 text-xs font-bold overflow-hidden transition-all duration-150 before:absolute before:inset-0 before:-translate-x-full active:before:translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-transform before:duration-500"
             >
               <MdDownload className="w-3.5 h-3.5" />
               View Resume
             </a>
             <a
-              href="https://github.com/ItsyBinsy"
+              href={contactData.methods[0].link}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 active:scale-95 transition-all duration-150"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white active:scale-95 text-gray-900 text-xs font-bold transition-transform duration-150"
             >
-              <LuGithub className="w-4 h-4" />
+              <MdAlternateEmail className="w-3.5 h-3.5" />
+              Message me
             </a>
           </div>
         </div>
@@ -131,13 +106,13 @@ const HeroScreen = ({ onScrollDown }) => {
         {/* Swipe up cue */}
         <motion.button
           onClick={onScrollDown}
-          className="w-full flex flex-col items-center gap-2 text-white/30 active:text-white/60 transition-colors"
+          className="w-full flex flex-col items-center gap-2 text-white/70 active:text-white/60 transition-colors"
           animate={{ y: [0, 6, 0] }}
           transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
           aria-label="Scroll down"
         >
           <div className="w-px h-6 bg-gradient-to-b from-transparent to-white/40 rounded-full" />
-          <span className="text-[10px] tracking-widest uppercase font-medium">swipe up</span>
+          <span className="text-xs tracking-widest uppercase font-medium">swipe up</span>
         </motion.button>
       </motion.div>
     </div>
@@ -161,21 +136,21 @@ const ProjectDetail = ({ project, onClose }) => {
         <div className="flex items-start justify-between gap-2 mb-1">
           <h3 className="text-base font-bold text-gray-900 dark:text-white leading-snug">{project.title}</h3>
           <div className="flex gap-1 flex-shrink-0">
-            {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg text-gray-400"><SiGithub className="w-4 h-4" /></a>}
-            {project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg text-gray-400 hover:text-yellow-500"><MdOpenInNew className="w-4 h-4" /></a>}
+            {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400"><SiGithub className="w-4 h-4" /></a>}
+            {project.link && <a href={project.link} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-yellow-500"><MdOpenInNew className="w-4 h-4" /></a>}
             {project.isPrivate && !project.link && !project.github && (
-              <span className="flex items-center gap-1 px-2 py-1 rounded-lg bg-gray-100 dark:bg-white/8 text-gray-400 text-[10px]">
+              <span className="flex items-center gap-1 px-2 py-1 rounded-lg bg-gray-100 dark:bg-white/8 text-gray-500 dark:text-gray-400 text-xs">
                 <MdLock className="w-3 h-3" />Private
               </span>
             )}
           </div>
         </div>
-        <p className="text-xs text-gray-400 dark:text-gray-500 mb-4">{project.role}{project.period ? ` · ${project.period}` : ''}</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">{project.role}{project.period ? ` · ${project.period}` : ''}</p>
 
-        <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1.5">Built With</p>
+        <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-1.5">Built With</p>
         <div className="flex flex-wrap gap-1.5 mb-4">
           {project.tech.map(t => (
-            <Badge key={t} variant="outline" className="text-[10px] px-2 py-0.5 h-auto bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800/50 text-yellow-700 dark:text-yellow-400">
+            <Badge key={t} variant="outline" className="text-xs px-2 py-0.5 h-auto bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800/50 text-yellow-700 dark:text-yellow-400">
               {t}
             </Badge>
           ))}
@@ -183,7 +158,7 @@ const ProjectDetail = ({ project, onClose }) => {
 
         {project.highlights?.length > 0 && (
           <>
-            <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1.5">Highlights</p>
+            <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-1.5">Highlights</p>
             <ul className="space-y-1.5">
               {project.highlights.map((h, i) => (
                 <li key={i} className="flex gap-2 items-start">
@@ -204,7 +179,7 @@ const ProjectsContent = () => {
 
   return (
     <>
-      <p className="px-5 pt-4 pb-2 text-[10px] text-gray-400 dark:text-gray-600">Tap a project to view details</p>
+      <p className="px-5 pt-4 pb-2 text-xs text-gray-500 dark:text-gray-400">Tap a project to view details</p>
       <div className="grid grid-cols-2 gap-3 px-5 pb-4">
         {projectsData.map((project) => (
           <button
@@ -220,7 +195,7 @@ const ProjectsContent = () => {
             </div>
             <div className="px-2.5 py-2">
               <p className="text-xs font-bold text-gray-800 dark:text-gray-200 leading-tight line-clamp-2">{project.title}</p>
-              <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 truncate">{project.period}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{project.period}</p>
             </div>
           </button>
         ))}
@@ -254,7 +229,7 @@ const SkillsContent = () => {
       {/* Search */}
       <div className="px-5 pt-4 pb-2">
         <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-gray-100 dark:bg-white/6 border border-gray-200 dark:border-white/8">
-          <svg className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className="w-3.5 h-3.5 text-gray-500 dark:text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 111 11a6 6 0 0116 0z" />
           </svg>
           <input
@@ -266,7 +241,7 @@ const SkillsContent = () => {
             style={{ fontSize: '16px' }}
           />
           {query && (
-            <button onClick={() => setQuery('')} className="text-gray-400 text-sm leading-none">×</button>
+            <button onClick={() => setQuery('')} className="text-gray-500 dark:text-gray-400 text-sm leading-none">×</button>
           )}
         </div>
       </div>
@@ -290,7 +265,7 @@ const SkillsContent = () => {
       )}
 
       {/* Helper hint */}
-      <p className="px-5 pb-2 text-[10px] text-gray-400 dark:text-gray-600">Tap a skill to learn more</p>
+      <p className="px-5 pb-2 text-xs text-gray-500 dark:text-gray-400">Tap a skill to learn more</p>
 
       {/* 2-column icon grid */}
       <div className="grid grid-cols-2 gap-2 px-5 pb-4">
@@ -311,7 +286,7 @@ const SkillsContent = () => {
           );
         })}
         {filtered.length === 0 && (
-          <p className="text-xs text-gray-400 dark:text-gray-600 py-6 text-center col-span-2">No skills found</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400 py-6 text-center col-span-2">No skills found</p>
         )}
       </div>
 
@@ -329,7 +304,7 @@ const SkillsContent = () => {
               <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-4 bg-gradient-to-br border ${colorClass}`}>
                 {Icon && <Icon />}
               </div>
-              <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1">{skill.category}</p>
+              <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-1">{skill.category}</p>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{skill.description}</p>
             </div>
           ) : null;
@@ -345,7 +320,7 @@ const CertsContent = () => {
 
   return (
     <>
-      <p className="px-5 pt-4 pb-2 text-[10px] text-gray-400 dark:text-gray-600">Tap a credential to view details</p>
+      <p className="px-5 pt-4 pb-2 text-xs text-gray-500 dark:text-gray-400">Tap a credential to view details</p>
       <div className="grid grid-cols-2 gap-3 px-5 pb-4">
         {certificationsData.map((cert) => (
           <button
@@ -357,8 +332,8 @@ const CertsContent = () => {
               <img src={cert.badge} alt="" className="w-full h-full object-contain" loading="lazy" />
             </div>
             <div className="px-2.5 py-2 border-t border-gray-100 dark:border-white/6">
-              <p className="text-[10px] font-bold text-gray-800 dark:text-gray-200 leading-tight line-clamp-2">{cert.name}</p>
-              <p className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5 truncate">{cert.issuer}</p>
+              <p className="text-xs font-bold text-gray-800 dark:text-gray-200 leading-tight line-clamp-2">{cert.name}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{cert.issuer}</p>
             </div>
           </button>
         ))}
@@ -375,7 +350,7 @@ const CertsContent = () => {
               <img src={selectedCert.preview || selectedCert.badge} alt="" className="h-full object-contain" loading="lazy" />
             </div>
             <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-snug mb-1">{selectedCert.name}</h3>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mb-4">{selectedCert.issuer} · {selectedCert.date}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">{selectedCert.issuer} · {selectedCert.date}</p>
             {selectedCert.link && selectedCert.link !== '#' && (
               <a href={selectedCert.link} target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-yellow-500 text-white text-xs font-bold">
@@ -399,10 +374,10 @@ const ContactContent = () => (
         <SiGmail className="w-4 h-4 text-red-500" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-[9px] text-gray-400 dark:text-gray-600 uppercase tracking-wide mb-0.5">Email</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-0.5">Email</p>
         <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 truncate">{contactData.methods[0].value}</p>
       </div>
-      <MdArrowOutward className="w-4 h-4 text-gray-300 dark:text-gray-700 group-active:text-yellow-500 transition-colors flex-shrink-0" />
+      <MdArrowOutward className="w-4 h-4 text-gray-500 dark:text-gray-400 group-active:text-yellow-500 transition-colors flex-shrink-0" />
     </a>
     <a href={contactData.methods[1].link}
       className="group flex items-center gap-3 px-4 py-4 rounded-xl border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-white/3 active:scale-[0.98] transition-transform">
@@ -410,10 +385,10 @@ const ContactContent = () => (
         <MdPhone className="w-4 h-4 text-green-500" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-[9px] text-gray-400 dark:text-gray-600 uppercase tracking-wide mb-0.5">Phone</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-0.5">Phone</p>
         <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">{contactData.methods[1].value}</p>
       </div>
-      <MdArrowOutward className="w-4 h-4 text-gray-300 dark:text-gray-700 group-active:text-yellow-500 transition-colors flex-shrink-0" />
+      <MdArrowOutward className="w-4 h-4 text-gray-500 dark:text-gray-400 group-active:text-yellow-500 transition-colors flex-shrink-0" />
     </a>
     <div className="grid grid-cols-2 gap-2">
       {contactData.methods[2]?.socials?.map(social => {
@@ -466,7 +441,7 @@ const folderDefs = [
           return (
             <div key={skill.name} className="flex flex-col items-center justify-center gap-0.5">
               {Icon && <Icon className="text-base text-gray-500 dark:text-gray-400" />}
-              <span className="text-[7px] text-gray-500 dark:text-gray-400 font-medium leading-none">{skill.name}</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400 font-medium leading-none">{skill.name}</span>
             </div>
           );
         })}
@@ -486,7 +461,7 @@ const folderDefs = [
           <div key={i} className="rounded-md bg-gray-200 dark:bg-white/10 flex items-center justify-center p-0.5">
             {cert.badge
               ? <img src={cert.badge} alt="" className="w-full h-full object-contain" loading="lazy" />
-              : <MdVerified className="text-sm text-gray-400" />
+              : <MdVerified className="text-sm text-gray-500 dark:text-gray-400" />
             }
           </div>
         ))}
@@ -529,7 +504,7 @@ const FolderTile = ({ folder, onOpen, delay }) => (
     <div className="relative w-full">
       {folder.count > 0 && (
         <div className="absolute -top-2 -right-2 z-10 min-w-[22px] h-[22px] px-1 rounded-full bg-red-500 flex items-center justify-center shadow-md">
-          <span className="text-[10px] font-bold text-white leading-none">{folder.count}</span>
+          <span className="text-xs font-bold text-white leading-none">{folder.count}</span>
         </div>
       )}
       <button
@@ -563,7 +538,7 @@ const HomeScreen = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <p className="text-xs text-gray-400 dark:text-gray-600 uppercase tracking-widest mb-1">Portfolio</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-1">Portfolio</p>
         <p className="text-lg font-bold text-gray-900 dark:text-white">What would you like to see?</p>
       </motion.div>
 
@@ -606,7 +581,7 @@ const MobileLayout = () => {
         <HomeScreen />
       </div>
       <div className="text-center py-6 px-6 border-t border-gray-100 dark:border-white/6">
-        <p className="text-[11px] text-gray-400 dark:text-gray-600">
+        <p className="text-xs text-gray-500 dark:text-gray-400">
           © 2026 Vince Carl Viaña
         </p>
       </div>

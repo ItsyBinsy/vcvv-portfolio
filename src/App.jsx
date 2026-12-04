@@ -2,9 +2,7 @@ import { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { MdDownload, MdArrowOutward, MdWorkOutline, MdCode, MdVerified, MdAlternateEmail, MdLocationOn } from 'react-icons/md';
 import { RiFacebookLine, RiLinkedinLine } from 'react-icons/ri';
-import { LuGithub } from 'react-icons/lu';
 import { useCursorSpotlight } from './hooks/useCursorSpotlight';
-import { useManilaTime } from './hooks/useManilaTime';
 import { heroData, projectsData, skillsData, certificationsData, contactData } from './utils/data';
 import { iconMap } from './utils/iconMap';
 import { useDarkMode } from './context/DarkModeContext';
@@ -24,7 +22,7 @@ const Panel = ({ id, children, className = '', onClick, role, tabIndex, hoveredP
 
   return (
     <motion.div
-      className={`h-full rounded-2xl border bg-white dark:bg-[#111111] p-4 flex flex-col overflow-hidden ${onClick ? 'cursor-pointer' : ''} ${className}`}
+      className={`h-full rounded-2xl border bg-white dark:bg-[#111111] p-3 xl:p-4 flex flex-col overflow-hidden ${onClick ? 'cursor-pointer' : ''} ${className}`}
       style={{ willChange: 'transform, opacity, filter' }}
       animate={{
         scale: anyHovered ? (isHovered ? 1.018 : 0.97) : 1,
@@ -50,7 +48,7 @@ const Panel = ({ id, children, className = '', onClick, role, tabIndex, hoveredP
 };
 
 const PanelLabel = ({ children }) => (
-  <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-gray-400 dark:text-gray-600 leading-none">{children}</p>
+  <p className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 leading-none">{children}</p>
 );
 
 const FadeIn = ({ children, delay = 0, className = '' }) => (
@@ -68,7 +66,6 @@ const FadeIn = ({ children, delay = 0, className = '' }) => (
 // ── HERO panel ────────────────────────────────────────────────────
 const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
   const { isDarkMode } = useDarkMode();
-  const manilaTime = useManilaTime();
 
   return (
     <Panel id="hero" hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} className="!p-0 relative overflow-hidden">
@@ -83,28 +80,17 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
         />
         {/* Bottom-up gradient scrim so text reads on top of photo */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
-        {/* Top-down subtle scrim for OJT badge area */}
+        {/* Top-down subtle scrim */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
       </div>
 
       {/* Content overlay */}
-      <div className="relative z-10 h-full flex flex-col justify-between p-4">
-        {/* Top: OJT badge */}
-        <FadeIn delay={0.05}>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white text-[10px] font-semibold self-start">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-400" />
-            </span>
-            Available for Work
-          </div>
-        </FadeIn>
-
+      <div className="relative z-10 h-full flex flex-col justify-end p-4">
         {/* Bottom: name + role + edu + CTAs */}
         <div>
           <div>
             <motion.p
-              className="text-[10px] font-mono text-white/50 mb-1"
+              className="text-xs font-mono text-white/70 mb-1"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, delay: 0.1 }}
@@ -129,12 +115,12 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
           <FadeIn delay={0.18}>
             <div className="mb-3">
               <p className="text-base font-bold text-white leading-tight tracking-tight">Full-Stack Developer</p>
-              <p className="text-[11px] text-white/45 mt-0.5 font-medium">Web · Mobile · QA</p>
+              <p className="text-xs text-white/70 mt-0.5 font-medium">Web · Mobile · QA</p>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.24}>
-            <p className="text-[10px] text-white/40">{heroData.education}</p>
+            <p className="text-xs text-white/70">{heroData.education}</p>
             <p className="text-xs font-bold text-white/70 mb-4">{heroData.university}</p>
           </FadeIn>
 
@@ -144,34 +130,23 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
                 href="/Vince_Carl_Viana_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-yellow-500 text-white text-[11px] font-bold hover:-translate-y-0.5 overflow-hidden transition-all duration-200 before:absolute before:inset-0 before:-translate-x-full hover:before:translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-transform before:duration-500"
+                className="relative inline-flex items-center gap-1.5 px-3.5 max-xl:px-2.5 py-2 rounded-xl bg-yellow-500 text-gray-900 text-xs font-bold hover:-translate-y-0.5 overflow-hidden transition-all duration-200 before:absolute before:inset-0 before:-translate-x-full hover:before:translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-transform before:duration-500"
               >
                 <MdDownload className="w-3 h-3" />
                 View Resume
               </a>
               <a
-                href="https://github.com/ItsyBinsy"
+                href={contactData.methods[0].link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 hover:text-white hover:bg-white/20 transition-all duration-200"
-                aria-label="GitHub"
+                className="inline-flex items-center gap-1.5 px-3.5 max-xl:px-2.5 py-2 rounded-xl bg-white text-gray-900 text-xs font-bold hover:-translate-y-0.5 transition-transform duration-200"
               >
-                <LuGithub className="w-3.5 h-3.5" />
+                <MdAlternateEmail className="w-3 h-3" />
+                Message me
               </a>
             </div>
           </FadeIn>
         </div>
-      </div>
-
-      {/* Manila location + time — bottom right, over the photo */}
-      <div className="absolute bottom-3.5 right-4 z-10 flex items-center gap-1.5">
-        <span className="relative flex h-1.5 w-1.5 flex-shrink-0">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-400" />
-        </span>
-        <span className="text-[10px] font-medium text-white/70 tracking-wide">
-          Manila · {manilaTime} PHT
-        </span>
       </div>
     </Panel>
   );
@@ -189,8 +164,8 @@ const ProjectsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => {
         </div>
         {projectsData.length > 2 && (
           <button
-            onClick={onOpenModal}
-            className="text-[10px] font-semibold text-gray-400 dark:text-gray-600 hover:text-yellow-600 dark:hover:text-yellow-500 transition-colors"
+            onClick={() => onOpenModal(0)}
+            className="text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-500 transition-colors"
           >
             +{projectsData.length - 2} more →
           </button>
@@ -205,7 +180,7 @@ const ProjectsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            onClick={onOpenModal}
+            onClick={() => onOpenModal(i)}
           >
             {/* Image top half */}
             <div className="w-full flex-1 min-h-0 bg-gray-100 dark:bg-white/6 overflow-hidden">
@@ -215,19 +190,19 @@ const ProjectsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => {
               }
             </div>
             {/* Info bottom — fixed height so both cards have equal image area */}
-            <div className="flex-shrink-0 px-3 py-2.5" style={{ height: '82px' }}>
-              <p className="text-xs font-bold text-gray-800 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors line-clamp-2">
+            <div className="flex-shrink-0 px-3 py-2.5" style={{ height: '90px' }}>
+              <p className="text-sm font-bold text-gray-800 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors truncate">
                 {project.title}
               </p>
-              <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 truncate">{project.role}</p>
-              <div className="flex gap-1 mt-1.5 flex-wrap">
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{project.role}</p>
+              <div className="flex gap-1 max-xl:gap-0.5 mt-1.5 overflow-hidden whitespace-nowrap">
                 {project.tech.slice(0, 3).map(t => (
-                  <span key={t} className="text-[9px] px-1.5 py-[2px] rounded-md bg-yellow-400/15 dark:bg-yellow-400/10 text-yellow-700 dark:text-yellow-400 font-semibold">
+                  <span key={t} className="text-xs px-1.5 max-xl:px-1 py-[2px] rounded-md bg-yellow-400/15 dark:bg-yellow-400/10 text-yellow-700 dark:text-yellow-400 font-semibold">
                     {t}
                   </span>
                 ))}
                 {project.tech.length > 3 && (
-                  <span className="text-[9px] px-1.5 py-[2px] rounded-md bg-gray-200 dark:bg-white/6 text-gray-400 dark:text-gray-600 font-semibold tabular-nums">
+                  <span className="text-xs px-1.5 max-xl:px-1 py-[2px] rounded-md bg-gray-200 dark:bg-white/6 text-gray-500 dark:text-gray-400 font-semibold tabular-nums">
                     +{project.tech.length - 3}
                   </span>
                 )}
@@ -251,8 +226,8 @@ const TabletProjectsPanel = ({ onOpenModal }) => (
       </div>
       {projectsData.length > 2 && (
         <button
-          onClick={onOpenModal}
-          className="text-[10px] font-semibold text-gray-400 dark:text-gray-600 hover:text-yellow-600 dark:hover:text-yellow-500 transition-colors"
+          onClick={() => onOpenModal(0)}
+          className="text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-500 transition-colors"
         >
           +{projectsData.length - 2} more →
         </button>
@@ -266,7 +241,7 @@ const TabletProjectsPanel = ({ onOpenModal }) => (
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-          onClick={onOpenModal}
+          onClick={() => onOpenModal(i)}
         >
           {/* Fixed-ratio thumbnail — never stretches */}
           <div className="w-full aspect-[16/9] flex-shrink-0 bg-gray-100 dark:bg-white/6 overflow-hidden">
@@ -276,18 +251,18 @@ const TabletProjectsPanel = ({ onOpenModal }) => (
             }
           </div>
           <div className="flex-shrink-0 px-3 py-2.5">
-            <p className="text-xs font-bold text-gray-800 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors line-clamp-2">
+            <p className="text-sm font-bold text-gray-800 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors line-clamp-2">
               {project.title}
             </p>
-            <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 truncate">{project.role}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{project.role}</p>
             <div className="flex gap-1 mt-1.5 flex-wrap">
               {project.tech.slice(0, 3).map(t => (
-                <span key={t} className="text-[9px] px-1.5 py-[2px] rounded-md bg-yellow-400/15 dark:bg-yellow-400/10 text-yellow-700 dark:text-yellow-400 font-semibold">
+                <span key={t} className="text-xs px-1.5 py-[2px] rounded-md bg-yellow-400/15 dark:bg-yellow-400/10 text-yellow-700 dark:text-yellow-400 font-semibold">
                   {t}
                 </span>
               ))}
               {project.tech.length > 3 && (
-                <span className="text-[9px] px-1.5 py-[2px] rounded-md bg-gray-200 dark:bg-white/6 text-gray-400 dark:text-gray-600 font-semibold tabular-nums">
+                <span className="text-xs px-1.5 py-[2px] rounded-md bg-gray-200 dark:bg-white/6 text-gray-500 dark:text-gray-400 font-semibold tabular-nums">
                   +{project.tech.length - 3}
                 </span>
               )}
@@ -311,21 +286,21 @@ const SkillsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => {
           <MdCode className="w-3 h-3 text-amber-600/70 dark:text-yellow-500/70" />
           <PanelLabel>Skills</PanelLabel>
         </div>
-        <span className="text-[10px] font-semibold text-gray-400 dark:text-gray-600">+{totalCount - topSkills.length} more →</span>
+        <span className="whitespace-nowrap text-xs font-semibold text-gray-500 dark:text-gray-400">+{totalCount - topSkills.length} more →</span>
       </div>
-      <div className="grid grid-cols-4 gap-1.5 flex-1">
+      <div className="grid grid-cols-3 xl:grid-cols-4 gap-1 xl:gap-1.5 flex-1">
         {topSkills.map((skill, i) => {
           const Icon = iconMap[skill.icon];
           return (
             <motion.div
               key={skill.name}
-              className="flex flex-col items-center justify-center gap-1.5"
+              className="flex flex-col items-center justify-center gap-1.5 max-xl:[&:nth-child(n+7)]:hidden"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: 0.05 + i * 0.04 }}
             >
               {Icon && <Icon className="text-2xl text-gray-500 dark:text-gray-400" />}
-              <span className="text-[9px] text-gray-500 dark:text-gray-500 text-center leading-tight font-medium">{skill.name}</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400 text-center leading-tight font-medium">{skill.name}</span>
             </motion.div>
           );
         })}
@@ -343,7 +318,7 @@ const CertsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => (
         <PanelLabel>Credentials</PanelLabel>
       </div>
       {certificationsData.length > 3 && (
-        <span className="text-[10px] font-semibold text-gray-400 dark:text-gray-600">+{certificationsData.length - 3} more →</span>
+        <span className="whitespace-nowrap text-xs font-semibold text-gray-500 dark:text-gray-400">+{certificationsData.length - 3} more →</span>
       )}
     </div>
     <div className="flex flex-col gap-2.5 flex-1 overflow-hidden justify-around">
@@ -361,7 +336,7 @@ const CertsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => (
           }
           <div className="min-w-0">
             <p className="text-xs font-semibold text-gray-700 dark:text-gray-300 leading-tight line-clamp-2">{cert.name}</p>
-            <p className="text-[10px] text-gray-400 dark:text-gray-500 truncate mt-0.5">{cert.issuer}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">{cert.issuer}</p>
           </div>
         </motion.div>
       ))}
@@ -382,24 +357,24 @@ const ContactPanel = ({ hoveredPanel, setHoveredPanel }) => (
         className="group flex items-center justify-between px-2.5 py-2 rounded-lg bg-gray-50 dark:bg-white/4 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 border border-gray-100 dark:border-white/6 transition-all duration-200"
       >
         <div>
-          <p className="text-[9px] text-gray-400 dark:text-gray-600 uppercase tracking-wide">Email</p>
-          <p className="text-[10px] font-semibold text-gray-700 dark:text-gray-300 group-hover:text-yellow-700 dark:group-hover:text-yellow-400 transition-colors truncate">
+          <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Email</p>
+          <p className="text-xs font-semibold text-gray-700 dark:text-gray-300 group-hover:text-yellow-700 dark:group-hover:text-yellow-400 transition-colors truncate">
             {contactData.methods[0].value}
           </p>
         </div>
-        <MdArrowOutward className="w-3 h-3 text-gray-300 dark:text-gray-700 group-hover:text-amber-600 dark:group-hover:text-yellow-500 transition-colors flex-shrink-0" />
+        <MdArrowOutward className="w-3 h-3 text-gray-500 dark:text-gray-400 group-hover:text-amber-600 dark:group-hover:text-yellow-500 transition-colors flex-shrink-0" />
       </a>
       <a
         href={contactData.methods[1].link}
         className="group flex items-center justify-between px-2.5 py-2 rounded-lg bg-gray-50 dark:bg-white/4 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 border border-gray-100 dark:border-white/6 transition-all duration-200"
       >
         <div>
-          <p className="text-[9px] text-gray-400 dark:text-gray-600 uppercase tracking-wide">Phone</p>
-          <p className="text-[10px] font-semibold text-gray-700 dark:text-gray-300 group-hover:text-yellow-700 dark:group-hover:text-yellow-400 transition-colors">
+          <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Phone</p>
+          <p className="text-xs font-semibold text-gray-700 dark:text-gray-300 group-hover:text-yellow-700 dark:group-hover:text-yellow-400 transition-colors">
             {contactData.methods[1].value}
           </p>
         </div>
-        <MdArrowOutward className="w-3 h-3 text-gray-300 dark:text-gray-700 group-hover:text-amber-600 dark:group-hover:text-yellow-500 transition-colors flex-shrink-0" />
+        <MdArrowOutward className="w-3 h-3 text-gray-500 dark:text-gray-400 group-hover:text-amber-600 dark:group-hover:text-yellow-500 transition-colors flex-shrink-0" />
       </a>
       <div className="grid grid-cols-2 gap-1.5 mt-auto">
         {contactData.methods[2]?.socials?.map(social => {
@@ -411,7 +386,7 @@ const ContactPanel = ({ hoveredPanel, setHoveredPanel }) => (
               target="_blank"
               rel="noopener noreferrer"
               title={social.name}
-              className="flex items-center justify-center px-2 py-1.5 rounded-lg bg-gray-50 dark:bg-white/4 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 border border-gray-100 dark:border-white/6 text-gray-500 dark:text-gray-500 hover:text-yellow-600 dark:hover:text-yellow-400 transition-all duration-200"
+              className="flex items-center justify-center px-2 py-1.5 rounded-lg bg-gray-50 dark:bg-white/4 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 border border-gray-100 dark:border-white/6 text-gray-500 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-400 transition-all duration-200"
             >
               <Icon className="w-4 h-4" />
             </a>
@@ -442,7 +417,9 @@ function useLayoutSize() {
 // ── ROOT APP ──────────────────────────────────────────────────────
 function App() {
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [ask, setAsk] = useState(null);
   const [isProjectsOpen, setIsProjectsOpen] = useState(false);
+  const [projectIndex, setProjectIndex] = useState(0);
   const [isSkillsOpen, setIsSkillsOpen] = useState(false);
   const [isCertsOpen, setIsCertsOpen] = useState(false);
   const [hoveredPanel, setHoveredPanel] = useState(null);
@@ -453,6 +430,18 @@ function App() {
   const openModal = (setOpen) => {
     setHoveredPanel(null);
     setOpen(true);
+  };
+  const closeChat = () => {
+    setIsChatOpen(false);
+    setAsk(null);
+  };
+  const handleAsk = (text) => {
+    setAsk({ text, id: Date.now() });
+    setIsChatOpen(true);
+  };
+  const openProjects = (index) => {
+    setProjectIndex(index);
+    openModal(setIsProjectsOpen);
   };
 
   const anyModalOpen = isProjectsOpen || isSkillsOpen || isCertsOpen;
@@ -468,10 +457,10 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#080808] transition-colors duration-300">
       <CustomCursor />
-      <FloatingNav onChatToggle={() => setIsChatOpen(!isChatOpen)} />
+      <FloatingNav chatOpen={isChatOpen} onChatToggle={closeChat} onAsk={handleAsk} />
       {isChatOpen && (
         <Suspense fallback={null}>
-          <Chatbot isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
+          <Chatbot isOpen={isChatOpen} onClose={closeChat} ask={ask} />
         </Suspense>
       )}
 
@@ -504,7 +493,7 @@ function App() {
         <div className="flex-1 h-full flex flex-col" style={{ gap: 'clamp(8px,1vw,12px)' }}>
           {/* Projects — right column wave */}
           <FadeIn delay={0.2}>
-            <TabletProjectsPanel onOpenModal={() => openModal(setIsProjectsOpen)} />
+            <TabletProjectsPanel onOpenModal={openProjects} />
           </FadeIn>
 
           {/* Skills + Certs */}
@@ -532,10 +521,10 @@ function App() {
         style={{ height: '100vh', paddingBottom: '112px', overflow: 'hidden', pointerEvents: anyModalOpen ? 'none' : 'auto' }}
       >
         <div
-          className="w-full max-w-5xl xl:max-w-7xl mx-auto h-full max-h-[600px] grid gap-2.5"
+          className="w-full max-w-5xl xl:max-w-7xl mx-auto h-full max-h-[660px] grid gap-2.5"
           style={{
             gridTemplateColumns: '1fr 2fr',
-            gridTemplateRows: '1fr 200px',
+            gridTemplateRows: '1fr 232px',
           }}
         >
           {/* Hero — left, full height — enters first */}
@@ -549,7 +538,7 @@ function App() {
           <div style={{ gridColumn: '2', gridRow: '1' }} className="min-h-0">
             <FadeIn delay={0.2} className="h-full">
               <ProjectsPanel
-                onOpenModal={() => openModal(setIsProjectsOpen)}
+                onOpenModal={openProjects}
                 hoveredPanel={hoveredPanel}
                 setHoveredPanel={setHoveredPanel}
               />
@@ -575,7 +564,7 @@ function App() {
       )}
 
       {/* Modals */}
-      {isProjectsOpen && <Projects defaultOpen={true} onModalClose={() => setIsProjectsOpen(false)} />}
+      {isProjectsOpen && <Projects defaultOpen={true} initialIndex={projectIndex} onModalClose={() => setIsProjectsOpen(false)} />}
       {isSkillsOpen && <Skills defaultOpen={true} onModalClose={() => setIsSkillsOpen(false)} />}
       {isCertsOpen && <Certifications defaultOpen={true} onModalClose={() => setIsCertsOpen(false)} />}
     </div>

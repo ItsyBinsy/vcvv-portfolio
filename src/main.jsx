@@ -24,9 +24,11 @@ document.addEventListener('visibilitychange', () => {
   document.hidden ? lenis.stop() : lenis.start()
 })
 
-// Keep Lambda warm — ping every 4 minutes to prevent cold starts
+// Keep Lambda warm — ping every 4 minutes to prevent cold starts.
+// Live site only, so local development and testing never spend the rate limit.
 const apiUrl = import.meta.env.VITE_API_URL
-if (apiUrl) {
+const isLiveSite = ['vinceviana.com', 'www.vinceviana.com'].includes(window.location.hostname)
+if (apiUrl && isLiveSite) {
   const warmup = () => fetch(apiUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

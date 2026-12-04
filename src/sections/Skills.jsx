@@ -167,7 +167,7 @@ const Skills = ({ defaultOpen = false, onModalClose } = {}) => {
               autoFocus
             />
             {search && (
-              <button onClick={() => { setSearch(''); setSelectedSkill(null); }} className="text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+              <button onClick={() => { setSearch(''); setSelectedSkill(null); }} className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                 Clear
               </button>
             )}
@@ -199,7 +199,7 @@ const Skills = ({ defaultOpen = false, onModalClose } = {}) => {
             data-lenis-prevent
           >
             {displaySkills.length === 0 ? (
-              <div className="py-12 text-center text-sm text-gray-400">No skills match "{search}"</div>
+              <div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">No skills match "{search}"</div>
             ) : (
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 {displaySkills.map((skill, i) => {
@@ -223,7 +223,7 @@ const Skills = ({ defaultOpen = false, onModalClose } = {}) => {
                         {Icon && <Icon />}
                       </div>
                       {/* Name */}
-                      <span className={`text-[11px] font-semibold text-center leading-tight transition-colors duration-200 ${
+                      <span className={`text-xs font-semibold text-center leading-tight transition-colors duration-200 ${
                         isSelected ? '' : 'text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white'
                       }`}>
                         {skill.name}
@@ -252,7 +252,7 @@ const Skills = ({ defaultOpen = false, onModalClose } = {}) => {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-sm font-bold text-gray-900 dark:text-white">{selectedSkill.name}</span>
-                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gradient-to-br border ${colorClass}`}>
+                      <span className={`text-xs font-semibold px-2 py-0.5 rounded-full bg-gradient-to-br border ${colorClass}`}>
                         {selectedSkill.category}
                       </span>
                     </div>
@@ -260,7 +260,7 @@ const Skills = ({ defaultOpen = false, onModalClose } = {}) => {
                   </div>
                   <button
                     onClick={() => setSelectedSkill(null)}
-                    className="text-gray-300 dark:text-gray-600 hover:text-gray-500 dark:hover:text-gray-400 text-base flex-shrink-0 mt-0.5"
+                    className="text-gray-500 dark:text-gray-400 hover:text-gray-500 dark:hover:text-gray-400 text-base flex-shrink-0 mt-0.5"
                   >×</button>
                 </div>
               );
@@ -269,10 +269,10 @@ const Skills = ({ defaultOpen = false, onModalClose } = {}) => {
 
           {/* Footer */}
           <div className="px-4 py-2 border-t border-gray-100 dark:border-white/6 flex items-center justify-between flex-shrink-0">
-            <span className="text-[11px] text-gray-400 dark:text-gray-500">
+            <span className="text-xs text-gray-500 dark:text-gray-400">
               {displaySkills.length} skill{displaySkills.length !== 1 ? 's' : ''}
             </span>
-            <span className="text-[11px] text-gray-400 dark:text-gray-500">click a skill to learn more</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">click a skill to learn more</span>
           </div>
         </DialogContent>
       </Dialog>

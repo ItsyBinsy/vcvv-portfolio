@@ -166,7 +166,7 @@ const Certifications = ({ defaultOpen = false, onModalClose } = {}) => {
                 <div className="flex items-center gap-2">
                   <MdVerified className="text-yellow-500 text-base flex-shrink-0" />
                   <span className="text-xs font-bold text-gray-900 dark:text-white tracking-wide uppercase">Credentials</span>
-                  <span className="ml-auto text-[10px] text-gray-400 dark:text-gray-500 font-medium">{certificationsData.length}</span>
+                  <span className="ml-auto text-xs text-gray-500 dark:text-gray-400 font-medium">{certificationsData.length}</span>
                 </div>
               </div>
 
@@ -175,7 +175,7 @@ const Certifications = ({ defaultOpen = false, onModalClose } = {}) => {
                 {sortedYears.map(year => (
                   <div key={year}>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="text-[10px] font-bold text-gray-400 dark:text-gray-500 tracking-widest uppercase">{year}</span>
+                      <span className="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-widest uppercase">{year}</span>
                       <div className="flex-1 h-px bg-gray-100 dark:bg-white/6" />
                     </div>
                     <div className="space-y-1">
@@ -193,14 +193,14 @@ const Certifications = ({ defaultOpen = false, onModalClose } = {}) => {
                             <img src={cert.badge} alt="" className="w-full h-full object-contain" loading="lazy" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className={`text-[11px] font-semibold leading-tight line-clamp-2 transition-colors ${
+                            <p className={`text-xs font-semibold leading-tight line-clamp-2 transition-colors ${
                               selectedCert?.name === cert.name
                                 ? 'text-yellow-700 dark:text-yellow-400'
                                 : 'text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white'
                             }`}>
                               {cert.name}
                             </p>
-                            <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 truncate">{cert.issuer}</p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{cert.issuer}</p>
                           </div>
                         </button>
                       ))}
@@ -250,7 +250,7 @@ const Certifications = ({ defaultOpen = false, onModalClose } = {}) => {
 
                 {/* Bottom: count + dots + arrows — matches Projects footer */}
                 <div className="flex-shrink-0 px-5 py-2.5 border-t border-gray-100 dark:border-white/6 flex items-center justify-between">
-                  <span className="text-[10px] text-gray-400 dark:text-gray-500">
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
                     {certificationsData.indexOf(selectedCert) + 1} of {certificationsData.length}
                   </span>
                   <div />
@@ -260,14 +260,14 @@ const Certifications = ({ defaultOpen = false, onModalClose } = {}) => {
                         const i = certificationsData.indexOf(selectedCert);
                         setSelectedCert(certificationsData[(i - 1 + certificationsData.length) % certificationsData.length]);
                       }}
-                      className="p-1 rounded text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors text-xs"
+                      className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors text-xs"
                     >←</button>
                     <button
                       onClick={() => {
                         const i = certificationsData.indexOf(selectedCert);
                         setSelectedCert(certificationsData[(i + 1) % certificationsData.length]);
                       }}
-                      className="p-1 rounded text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors text-xs"
+                      className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors text-xs"
                     >→</button>
                   </div>
                 </div>
