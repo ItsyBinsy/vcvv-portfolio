@@ -111,7 +111,7 @@ const FloatingNav = ({ chatOpen, onChatToggle, onAsk }) => {
 
   return (
     <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 ${chatOpen ? '' : 'w-[calc(100vw-2rem)] max-w-md'}`}>
-      <div onFocus={() => setFocused(true)} onBlur={handleBlur}>
+      <div className="touch-none" onFocus={() => setFocused(true)} onBlur={handleBlur}>
         {focused && !chatOpen && (
           <div className="absolute bottom-full left-0 right-0 mb-2 flex flex-wrap justify-center gap-1.5">
             {SUGGESTIONS.map((s) => (

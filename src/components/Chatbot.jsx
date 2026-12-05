@@ -25,7 +25,7 @@ const Chatbot = ({ isOpen, onClose, ask }) => {
   const [copiedMessageId, setCopiedMessageId] = useState(null);
   const [showClearAlert, setShowClearAlert] = useState(false);
   const [lastMessageTime, setLastMessageTime] = useState(0);
-  const messagesEndRef = useRef(null);
+  const messagesRef = useRef(null);
   const inputRef = useRef(null);
   const askedRef = useRef(null);
 
@@ -41,11 +41,14 @@ const Chatbot = ({ isOpen, onClose, ask }) => {
   }, [messages]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+    const list = messagesRef.current;
+    list?.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+  }, [messages, isTyping]);
 
   useEffect(() => {
-    if (isOpen && !isMinimized) setTimeout(() => inputRef.current?.focus(), 100);
+    if (isOpen && !isMinimized && window.matchMedia('(pointer: fine)').matches) {
+      setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 100);
+    }
   }, [isOpen, isMinimized]);
 
   useLayoutEffect(() => {
@@ -170,7 +173,7 @@ const Chatbot = ({ isOpen, onClose, ask }) => {
       {!isMinimized && <div className="fixed bottom-20 right-4 md:bottom-8 md:right-8 w-[calc(100vw-2rem)] md:w-[22rem] h-[70svh] md:h-[32rem] max-h-[600px] flex flex-col z-40 rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-white/8 bg-white dark:bg-[#0d0d0d]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
 
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-white/6 flex-shrink-0">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-white/6 flex-shrink-0 touch-none">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-full overflow-hidden border border-gray-200 dark:border-white/10 flex-shrink-0">
               <img
@@ -216,7 +219,7 @@ const Chatbot = ({ isOpen, onClose, ask }) => {
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-3 py-3 space-y-1 modal-scrollbar" data-lenis-prevent>
+        <div ref={messagesRef} className="flex-1 overflow-y-auto overscroll-contain px-3 py-3 space-y-1 modal-scrollbar" data-lenis-prevent>
           {messages.map((msg, i) => {
             const isUser = msg.type === 'user';
             const prevMsg = messages[i - 1];
@@ -305,12 +308,10 @@ const Chatbot = ({ isOpen, onClose, ask }) => {
           {error && (
             <p className="text-xs text-red-400 text-center px-2">{error}</p>
           )}
-
-          <div ref={messagesEndRef} />
         </div>
 
         {/* Input */}
-        <div className="px-3 py-2.5 border-t border-gray-100 dark:border-white/6 flex-shrink-0">
+        <div className="px-3 py-2.5 border-t border-gray-100 dark:border-white/6 flex-shrink-0 touch-none">
           <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-gray-100 dark:bg-white/6 border border-gray-200 dark:border-white/8 focus-within:border-yellow-400/50 dark:focus-within:border-yellow-400/30 transition-colors">
             <input
               ref={inputRef}
