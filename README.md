@@ -23,7 +23,8 @@ Personal portfolio website for Vince Carl Viaña — Full-Stack Developer, with 
 api/
   chat.js               # Vercel serverless chatbot endpoint (in-memory rate limiting)
 scripts/
-  generate-prompt.js    # Reads data.js, writes prompt.json (+ .env.generated)
+  generate-prompt.js    # Writes prompt.json (+ .env.generated)
+  system-prompt.js      # Builds the chatbot prompt from data.js (also imported by api/chat.js)
   convert-images.mjs    # One-off PNG/JPG -> WebP converter (needs `sharp`, not a dependency)
 src/
   App.jsx               # Desktop layout root, hero scroll animation
@@ -113,7 +114,7 @@ Push to `main` — GitHub Actions handles everything:
 
 **Edit `src/utils/data.js` only.** The UI and chatbot both update automatically on next deploy.
 
-To change which projects the chatbot leads with, edit `TOP_PROJECT_TITLES` in `scripts/generate-prompt.js`.
+To change which projects the chatbot leads with, edit `TOP_PROJECT_TITLES` in `scripts/system-prompt.js`.
 
 To preview the generated chatbot prompt locally:
 ```bash

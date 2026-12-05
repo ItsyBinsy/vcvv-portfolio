@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '../components/ui/dialog';
 import { Badge } from '../components/ui/badge';
-import { projectsData } from '../utils/data';
+import { projectsData, projectGroups } from '../utils/data';
 import { MdWorkOutline, MdOpenInNew, MdLock, MdArrowForwardIos } from 'react-icons/md';
 import { SiGithub } from 'react-icons/si';
 import ImageWithSkeleton from '../components/ImageWithSkeleton';
 import Slideshow from '../components/Slideshow';
+
+// Same order as the grouped list, so the arrows and counter follow what is on screen
+const orderedProjects = projectGroups.flatMap(g => g.projects);
 
 const Projects = ({ defaultOpen = false, initialIndex = 0, onModalClose } = {}) => {
   const [isModalOpen, setIsModalOpen] = useState(defaultOpen);
@@ -46,35 +49,46 @@ const Projects = ({ defaultOpen = false, initialIndex = 0, onModalClose } = {}) 
               </div>
 
               <div className="overflow-y-auto flex-1 modal-scrollbar" data-lenis-prevent>
-                {projectsData.map((project, index) => (
-                  <button
-                    key={index}
-                    onClick={() => selectProject(project)}
-                    className={`w-full text-left flex items-center gap-2.5 px-3 py-2.5 border-b border-gray-50 dark:border-white/4 last:border-0 transition-all duration-150 group ${
-                      selectedProject?.title === project.title
-                        ? 'bg-yellow-50 dark:bg-yellow-900/15 border-l-2 border-l-yellow-500'
-                        : 'hover:bg-gray-50 dark:hover:bg-white/4 border-l-2 border-l-transparent'
-                    }`}
-                  >
-                    <ImageWithSkeleton
-                      src={project.images?.[0]}
-                      alt=""
-                      className="w-full h-full object-cover object-top"
-                      containerClassName="w-8 h-8 rounded-md flex-shrink-0 bg-gray-100 dark:bg-white/8"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className={`text-xs font-semibold leading-tight line-clamp-2 transition-colors ${
-                        selectedProject?.title === project.title
-                          ? 'text-yellow-700 dark:text-yellow-400'
-                          : 'text-gray-800 dark:text-gray-200 group-hover:text-gray-900 dark:group-hover:text-white'
-                      }`}>
-                        {project.title}
-                      </p>
+                {projectGroups.map((group) => (
+                  <section key={group.id} aria-label={group.label}>
+                    <div className="sticky top-0 z-10 px-3 pt-3 pb-1.5 bg-white dark:bg-[#0d0d0d] border-b border-gray-100 dark:border-white/6">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-yellow-700 dark:text-yellow-400">{group.label}</h3>
+                        <span className="text-xs font-medium text-gray-500 dark:text-gray-400">{group.projects.length}</span>
+                      </div>
+                      {group.sublabel && <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-300">{group.sublabel}</p>}
                     </div>
-                    {selectedProject?.title === project.title && (
-                      <MdArrowForwardIos className="w-2.5 h-2.5 text-yellow-500 flex-shrink-0" />
-                    )}
-                  </button>
+                    {group.projects.map((project) => (
+                      <button
+                        key={project.title}
+                        onClick={() => selectProject(project)}
+                        className={`w-full text-left flex items-center gap-2.5 px-3 py-2.5 border-b border-gray-50 dark:border-white/4 last:border-0 transition-all duration-150 group ${
+                          selectedProject?.title === project.title
+                            ? 'bg-yellow-50 dark:bg-yellow-900/15 border-l-2 border-l-yellow-500'
+                            : 'hover:bg-gray-50 dark:hover:bg-white/4 border-l-2 border-l-transparent'
+                        }`}
+                      >
+                        <ImageWithSkeleton
+                          src={project.images?.[0]}
+                          alt=""
+                          className="w-full h-full object-cover object-top"
+                          containerClassName="w-8 h-8 rounded-md flex-shrink-0 bg-gray-100 dark:bg-white/8"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className={`text-xs font-semibold leading-tight line-clamp-2 transition-colors ${
+                            selectedProject?.title === project.title
+                              ? 'text-yellow-700 dark:text-yellow-400'
+                              : 'text-gray-800 dark:text-gray-200 group-hover:text-gray-900 dark:group-hover:text-white'
+                          }`}>
+                            {project.title}
+                          </p>
+                        </div>
+                        {selectedProject?.title === project.title && (
+                          <MdArrowForwardIos className="w-2.5 h-2.5 text-yellow-500 flex-shrink-0" />
+                        )}
+                      </button>
+                    ))}
+                  </section>
                 ))}
               </div>
             </div>
@@ -159,20 +173,20 @@ const Projects = ({ defaultOpen = false, initialIndex = 0, onModalClose } = {}) 
                 {/* Footer */}
                 <div className="px-5 py-2.5 border-t border-gray-100 dark:border-white/6 flex-shrink-0 flex items-center justify-between">
                   <span className="text-xs text-gray-500 dark:text-gray-400">
-                    {projectsData.indexOf(selectedProject) + 1} of {projectsData.length}
+                    {orderedProjects.indexOf(selectedProject) + 1} of {orderedProjects.length}
                   </span>
                   <div className="flex gap-1">
                     <button
                       onClick={() => {
-                        const i = projectsData.indexOf(selectedProject);
-                        selectProject(projectsData[(i - 1 + projectsData.length) % projectsData.length]);
+                        const i = orderedProjects.indexOf(selectedProject);
+                        selectProject(orderedProjects[(i - 1 + orderedProjects.length) % orderedProjects.length]);
                       }}
                       className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors text-xs"
                     >←</button>
                     <button
                       onClick={() => {
-                        const i = projectsData.indexOf(selectedProject);
-                        selectProject(projectsData[(i + 1) % projectsData.length]);
+                        const i = orderedProjects.indexOf(selectedProject);
+                        selectProject(orderedProjects[(i + 1) % orderedProjects.length]);
                       }}
                       className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors text-xs"
                     >→</button>

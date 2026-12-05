@@ -47,7 +47,7 @@ export const skillsData = {
       skills: [
         { name: "HTML5", icon: "SiHtml5", description: "Used across every web project, from tourism platforms to quiz apps, writing semantic and accessible markup that structures real shipped products." },
         { name: "CSS3", icon: "SiCss3", description: "Hand-crafted responsive layouts and animations, including custom keyframes and transitions, before reaching for frameworks." },
-        { name: "JavaScript", icon: "SiJavascript", description: "The foundation of every frontend built, covering event handling, async logic, DOM manipulation, and vanilla problem-solving before frameworks abstract it away." },
+        { name: "JavaScript", icon: "SiJavascript", description: "The foundation of every frontend built, covering event handling, async logic, DOM manipulation, and vanilla problem-solving before frameworks abstract it away. A client storefront ships entirely on it, with data-driven rendering, search, filtering, and touch gestures." },
         { name: "ReactJS", icon: "SiReact", description: "Primary frontend framework across internship and personal projects, building production quiz UIs, PWA game modes, and component libraries shipped to real users." },
         { name: "Next.js", icon: "SiNextdotjs", description: "Built Saan Tayo Kakain with Next.js, covering server-side API routes, dynamic OG image generation, PWA config, and edge-ready deployment on Vercel." },
         { name: "AngularJS", icon: "SiAngular", description: "Built SPAs with two-way data binding and role-based routing in Viva La Vigan and FAST Laboratories, including MVC integration with ASP.NET." },
@@ -57,6 +57,7 @@ export const skillsData = {
         { name: "shadcn/ui", icon: "SiRadixui", description: "Integrated into the portfolio and quiz projects for accessible, composable primitives like dialogs, badges, and sheets, built on Radix UI and Tailwind." },
         { name: "TypeScript", icon: "SiTypescript", description: "Used throughout Saan Tayo Kakain, with typed API responses, custom Playwright fixtures, Zustand store slices, and component props enforced at compile time." },
         { name: "PWA", icon: "SiPwa", description: "Shipped Saan Tayo Kakain as a fully installable PWA with offline support, a custom app manifest, and service worker, live with real users at saantayokakain.today." },
+        { name: "GSAP", icon: "SiGreensock", description: "Animated a client storefront with GSAP timelines and ScrollTrigger, covering a sequenced hero entrance and scroll-triggered reveals that are skipped for users who prefer reduced motion." },
         { name: "Zustand", icon: "MdOutlineTerminal", description: "Managed game state in Saan Tayo Kakain with Zustand persist middleware, including a custom useHydrated hook to prevent SSR hydration mismatches." },
       ],
     },
@@ -109,7 +110,7 @@ export const skillsData = {
         { name: "Docker", icon: "SiDocker", description: "Worked with Docker in the BF Timesheet project at Blackfort, with containerized .NET services as part of the internship development environment." },
         { name: "GitHub Copilot", icon: "SiGithubcopilot", description: "Used as an AI pair programmer to accelerate boilerplate, explore APIs, and validate patterns without losing understanding of what gets generated." },
         { name: "Claude Code", icon: "MdOutlineTerminal", description: "Used Claude Code as an AI CLI for multi-file refactors, architecture decisions, and shipping this portfolio, treating it as a senior collaborator and not just autocomplete." },
-        { name: "Vercel", icon: "SiVercel", description: "Deployed Saan Tayo Kakain on Vercel, covering serverless functions, automatic CI/CD from GitHub, and custom domain configuration." },
+        { name: "Vercel", icon: "SiVercel", description: "Deployed Saan Tayo Kakain on Vercel, covering serverless functions, automatic CI/CD from GitHub, and custom domain configuration. Also hosts a client storefront with a Content Security Policy and security headers set in vercel.json." },
         { name: "AWS", icon: "SiAmazonwebservices", description: "Migrated this portfolio to a full serverless AWS architecture: static hosting on S3, CDN and HTTPS via CloudFront, SSL certificate provisioned through ACM, and the AI chatbot running on Lambda behind API Gateway. Wired a GitHub Actions CI/CD pipeline that builds, syncs to S3, and invalidates CloudFront automatically on every push." },
         { name: "GitHub Actions", icon: "SiGithubactions", description: "Wired CI/CD pipelines for two projects: automated Playwright E2E test runs on every push for Saan Tayo Kakain, and a full deploy pipeline for this portfolio that builds, syncs to S3, and invalidates CloudFront automatically." },
       ],
@@ -135,9 +136,18 @@ export const skillsData = {
 };
 
 // Projects Section Data
+// Group headers in the project list, strongest first. Every project needs a matching `category`.
+export const projectCategories = [
+  { id: "blackfort", label: "Blackfort", sublabel: "Full-time & Intern" },
+  { id: "freelance", label: "Freelance" },
+  { id: "personal", label: "Personal" },
+  { id: "school", label: "School & Academic" },
+];
+
 export const projectsData = [
   {
     title: "HMBITS - Human Milk Bank Information Tracking System",
+    category: "blackfort",
     role: "Software Engineer (Full-Stack) · Blackfort Consulting PH",
     period: "July 2026 - Present",
     tech: ["C#", "ASP.NET Core", "Blazor WebAssembly", "MediatR (CQRS)", "Web API", "REST API", "Swagger", "Entity Framework Core", "MySQL", "SQL Server", "Telerik UI", "Azure DevOps"],
@@ -165,6 +175,7 @@ export const projectsData = [
   },
   {
     title: "StudAI - AI-Driven Study Buddy",
+    category: "school",
     role: "Full-Stack Developer · Capstone Project",
     period: "Aug - Dec 2025",
     tech: ["ReactJS", "Tailwind CSS", "Node.js", "Express.js", "MySQL", "Firebase", "DigitalOcean", "GitHub"],
@@ -195,6 +206,7 @@ export const projectsData = [
   },
   {
     title: "Saan Tayo Kakain",
+    category: "personal",
     useContain: true,
     role: "Full-Stack Developer & QA · Personal Project",
     period: "May 2026",
@@ -220,6 +232,7 @@ export const projectsData = [
   },
   {
     title: "The Learning Library Daily Drill (WikayGaling) - Filipino Vocabulary Quiz App",
+    category: "blackfort",
     role: "Software Engineer Intern (Full-Stack) · Blackfort Consulting PH",
     period: "Mar 2026 - May 2026",
     tech: ["ReactJS", "Tailwind CSS", "REST API", "Strapi v5", "Azure DevOps", "GitHub"],
@@ -240,7 +253,26 @@ export const projectsData = [
     isPrivate: false,
   },
   {
+    title: "Digital Subscriptions Storefront",
+    category: "freelance",
+    role: "Frontend Developer · Freelance Project",
+    period: "Jun 2026 - Dec 2026",
+    tech: ["JavaScript", "HTML5", "CSS3", "GSAP", "Vercel", "GitHub"],
+    highlights: [
+      "Built and shipped a mobile-first storefront for a client in vanilla JavaScript with no framework or build step, rendering a catalog of 26 products and 49 plans from a single data file, so adding a product or changing a plan is a data edit instead of a markup change.",
+      "Built the pricelist browsing flow with category tabs, live search, and a see-more limit, where the plan picked in the mobile sheet sets a pre-filled Telegram order message so buyers reach the seller with the product and tier already written.",
+      "Engineered a mobile bottom sheet for plan selection with swipe-to-dismiss, ignoring horizontal gestures and dragging only when the list is scrolled to the top, then fixed a scroll jump on close by replacing a position:fixed body lock with a class-based overflow lock.",
+      "Handled real mobile browser quirks, including a JavaScript-measured viewport height fallback for browsers without svh units, in-app browser detection for Facebook, Instagram, and Telegram, and skipping the hero video on data-saver or 2G connections.",
+      "Added GSAP ScrollTrigger entrance animations that respect reduced-motion preferences, native dialog FAQ modals sized with dynamic viewport units, and security headers including a Content Security Policy configured in Vercel.",
+    ],
+    images: ["/images/DSS1.webp", "/images/DSS2.webp"],
+    useContain: true,
+    link: null,
+    isPrivate: true,
+  },
+  {
     title: "NamNam - Restaurant Discovery and Review App",
+    category: "school",
     role: "Team Lead & Lead Developer · Academic Project",
     period: "May 2026",
     tech: ["Flutter", "Dart", "Cloud Firestore", "Firebase Authentication", "Firebase Storage", "GitHub"],
@@ -262,6 +294,7 @@ export const projectsData = [
   },
   {
     title: "BF Timesheet - Timesheet Management System",
+    category: "blackfort",
     role: "Software Engineer Intern (Full-Stack) · Blackfort Consulting PH",
     period: "Feb 2026 - May 2026",
     tech: [".NET 9 Web API", "Blazor WebAssembly", "MediatR (CQRS)", "Telerik UI", "Entity Framework Core", "PostgreSQL", ".NET Aspire", "Docker", "Azure DevOps"],
@@ -278,6 +311,7 @@ export const projectsData = [
   },
   {
     title: "Blackfort Internal Projects - Human Milk Bank Project & BF Website Revamp",
+    category: "blackfort",
     role: "Software Engineer Intern (Full-Stack) · Blackfort Consulting PH",
     period: "April - May 2026",
     tech: ["ASP.NET Core", "Blazor WebAssembly", "MediatR (CQRS)", "Entity Framework Core", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "GraphQL", "Strapi v5", "Azure DevOps"],
@@ -293,6 +327,7 @@ export const projectsData = [
   },
   {
     title: "Star Coloroof - Roofing Products E-Commerce Platform",
+    category: "school",
     role: "Full-Stack Developer",
     period: "Dec 2025",
     tech: ["ReactJS", "React Router v7", "Tailwind CSS", "Framer Motion", "Axios", "Node.js", "Express", "Nodemailer", "GitHub"],
@@ -309,6 +344,7 @@ export const projectsData = [
   },
   {
     title: "Barangay 24/7 - Digital Barangay Management Platform",
+    category: "school",
     role: "Full-Stack Developer",
     period: "Dec 2025",
     tech: ["Laravel", "Bootstrap", "MySQL", "DigitalOcean", "GitHub"],
@@ -330,6 +366,7 @@ export const projectsData = [
   },
   {
     title: "HR Payroll Management System - FAST Laboratories",
+    category: "school",
     role: "Front-End Developer & Software QA · Software Engineering Final Requirement",
     period: "Sep 2024 - May 2025",
     tech: ["AngularJS", "HTML5", "CSS", "ASP.NET MVC", "MySQL", "GitHub"],
@@ -345,6 +382,7 @@ export const projectsData = [
   },
   {
     title: "Mobile App Collection - Flutter Course",
+    category: "school",
     useContain: true,
     role: "Mobile App Developer",
     period: "2026",
@@ -358,6 +396,7 @@ export const projectsData = [
   },
   {
     title: "Viva La Vigan - Tourism & Cultural Heritage Platform",
+    category: "school",
     role: "Full-Stack Developer",
     period: "2024",
     tech: ["C#", "ASP.NET MVC", "AngularJS", "Materialize CSS", "Entity Framework", "MySQL", "GitHub"],
@@ -373,6 +412,7 @@ export const projectsData = [
   },
   {
     title: "Webinar Platform UX Testing & Feedback",
+    category: "freelance",
     role: "Software QA & Product Tester  · Freelance (Upwork)",
     period: "May-June 2026",
     tech: ["Software QA", "Software Testing"],
@@ -387,6 +427,7 @@ export const projectsData = [
   },
   {
     title: "Mobile App Collection - Android Development Course",
+    category: "school",
     role: "Mobile App Developer",
     period: "2024",
     tech: ["Android Studio", "Kotlin", "XML Layouts"],
@@ -401,6 +442,7 @@ export const projectsData = [
   },
   {
     title: "ExperienceMIMAROPA - Regional Tourism Platform",
+    category: "school",
     role: "Front-End Developer & Software QA",
     period: "2023",
     tech: ["HTML5", "CSS", "JavaScript", "Bootstrap", "MySQL"],
@@ -498,3 +540,9 @@ export const contactData = {
     },
   ],
 };
+
+// Projects grouped for the list views. The order inside a group follows projectsData,
+// which still decides what the home page features.
+export const projectGroups = projectCategories
+  .map(c => ({ ...c, projects: projectsData.filter(p => p.category === c.id) }))
+  .filter(g => g.projects.length);

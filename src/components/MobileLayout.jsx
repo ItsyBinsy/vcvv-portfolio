@@ -6,7 +6,7 @@ import { SiGmail, SiGithub } from 'react-icons/si';
 import { RiLinkedinLine } from 'react-icons/ri';
 import BottomSheet from './BottomSheet';
 import Slideshow from './Slideshow';
-import { heroData, projectsData, skillsData, certificationsData, contactData } from '../utils/data';
+import { heroData, projectsData, projectGroups, skillsData, certificationsData, contactData } from '../utils/data';
 import { iconMap } from '../utils/iconMap';
 import { useDarkMode } from '../context/DarkModeContext';
 import { Badge } from './ui/badge';
@@ -180,26 +180,36 @@ const ProjectsContent = () => {
   return (
     <>
       <p className="px-5 pt-4 pb-2 text-xs text-gray-500 dark:text-gray-400">Tap a project to view details</p>
-      <div className="grid grid-cols-2 gap-3 px-5 pb-4">
-        {projectsData.map((project) => (
-          <button
-            key={project.title}
-            onClick={() => setSelectedProject(project)}
-            className="flex flex-col rounded-xl overflow-hidden border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-white/3 active:scale-95 transition-transform text-left"
-          >
-            <div className="w-full aspect-[4/3] bg-gray-100 dark:bg-white/6 overflow-hidden">
-              {project.images?.[0]
-                ? <ImageWithSkeleton src={project.images[0]} alt="" className={`w-full h-full ${project.useContain ? 'object-contain' : 'object-cover object-top'}`} containerClassName="w-full h-full" />
-                : <div className="w-full h-full bg-gradient-to-br from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/20" />
-              }
-            </div>
-            <div className="px-2.5 py-2">
-              <p className="text-xs font-bold text-gray-800 dark:text-gray-200 leading-tight line-clamp-2">{project.title}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{project.period}</p>
-            </div>
-          </button>
-        ))}
-      </div>
+      {projectGroups.map((group) => (
+        <section key={group.id} aria-label={group.label}>
+          <div className="flex items-center gap-2 px-5 pt-2 pb-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-yellow-700 dark:text-yellow-400">{group.label}</h3>
+            {group.sublabel && <span className="text-xs text-gray-500 dark:text-gray-400">{group.sublabel}</span>}
+            <span className="flex-1 h-px bg-gray-200 dark:bg-white/10" />
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">{group.projects.length}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 px-5 pb-4">
+            {group.projects.map((project) => (
+              <button
+                key={project.title}
+                onClick={() => setSelectedProject(project)}
+                className="flex flex-col rounded-xl overflow-hidden border border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-white/3 active:scale-95 transition-transform text-left"
+              >
+                <div className="w-full aspect-[4/3] bg-gray-100 dark:bg-white/6 overflow-hidden">
+                  {project.images?.[0]
+                    ? <ImageWithSkeleton src={project.images[0]} alt="" className={`w-full h-full ${project.useContain ? 'object-contain' : 'object-cover object-top'}`} containerClassName="w-full h-full" />
+                    : <div className="w-full h-full bg-gradient-to-br from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/20" />
+                  }
+                </div>
+                <div className="px-2.5 py-2">
+                  <p className="text-xs font-bold text-gray-800 dark:text-gray-200 leading-tight line-clamp-2">{project.title}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{project.period}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
 
       <BottomSheet
         open={!!selectedProject}
