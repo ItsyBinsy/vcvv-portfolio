@@ -1,9 +1,9 @@
-name: Deploy to AWS
+# Dormant: hosting moved to Vercel after the AWS account closed on 2026-12-07.
+# Runs only when started by hand from the Actions tab. See "Hosting history" in README.md.
+name: Deploy to AWS (manual)
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   deploy:
