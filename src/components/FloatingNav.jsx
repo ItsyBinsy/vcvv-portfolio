@@ -21,7 +21,7 @@ const SPRING = 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
 // bar uses pixels, because percentages would turn it into one big oval.
 const REST = {
   compact: '52% 48% 51% 49% / 48% 52% 48% 52%',
-  wide: '40px 34px 38px 36px / 28px 30px 28px 30px',
+  wide: '32px 30px 31px 30px / 32px 30px 31px 30px',
 };
 const STRETCH = [
   'scale(1.025, 1.08) translateX(-2px) rotate(-1deg)',
@@ -134,7 +134,7 @@ const FloatingNav = ({ chatOpen, onChatToggle, onAsk }) => {
           ref={navRef}
           onTouchMove={handleTouchMove}
           onTouchEnd={() => settle(1000)}
-          className={`relative flex items-center gap-1 p-2 bg-white dark:bg-[#1C1C1E] border-2 border-gray-200 dark:border-gray-700 transition-all duration-700 ease-out`}
+          className={`relative flex items-center gap-1 p-2.5 bg-white dark:bg-[#1C1C1E] border-2 border-gray-200 dark:border-gray-700 transition-all duration-700 ease-out`}
           style={{ ...stretch(), boxShadow: '0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1)' }}
         >
           {chatOpen ? (
