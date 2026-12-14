@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import CertCard from '../components/CertCard';
+import TechTag from '../components/TechTag';
+import Slideshow from '../components/Slideshow';
 import { Dialog, DialogContent, DialogTitle } from '../components/ui/dialog';
 import { certificationsData } from '../utils/data';
 import { MdVerified, MdOpenInNew } from 'react-icons/md';
@@ -215,11 +217,7 @@ const Certifications = ({ defaultOpen = false, onModalClose } = {}) => {
               <div className="flex-1 flex flex-col overflow-hidden relative">
                 {/* Full cert image — same treatment as project screenshots */}
                 <div className="flex-shrink-0 relative overflow-hidden border-b border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-white/4" style={{ height: '200px' }}>
-                  <img
-                    src={selectedCert.preview || selectedCert.badge}
-                    alt={selectedCert.name}
-                    className="absolute inset-0 w-full h-full object-contain object-center"
-                  />
+                  <Slideshow key={selectedCert.name} images={[selectedCert.preview || selectedCert.badge]} alt={selectedCert.name} noun="certificate" useContain />
                 </div>
 
                 {/* Info below image */}
@@ -227,10 +225,10 @@ const Certifications = ({ defaultOpen = false, onModalClose } = {}) => {
                   <div className="text-center space-y-2 w-full max-w-[240px]">
                     <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-snug">{selectedCert.name}</h3>
                     <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{selectedCert.issuer}</p>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-yellow-50 dark:bg-yellow-900/25 border border-yellow-200 dark:border-yellow-800/50">
+                    <TechTag size="lg">
                       <MdVerified className="text-yellow-500 w-3.5 h-3.5 flex-shrink-0" />
-                      <span className="text-xs font-bold text-yellow-700 dark:text-yellow-400">{selectedCert.date}</span>
-                    </div>
+                      {selectedCert.date}
+                    </TechTag>
 
                     {selectedCert.link && selectedCert.link !== '#' && (
                       <div className="pt-1">

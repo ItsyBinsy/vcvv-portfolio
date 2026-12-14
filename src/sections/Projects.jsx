@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '../components/ui/dialog';
-import { Badge } from '../components/ui/badge';
+import { TechTagList } from '../components/TechTag';
 import { projectsData, projectGroups } from '../utils/data';
 import { MdWorkOutline, MdOpenInNew, MdLock, MdArrowForwardIos } from 'react-icons/md';
 import { SiGithub } from 'react-icons/si';
@@ -142,17 +142,7 @@ const Projects = ({ defaultOpen = false, initialIndex = 0, onModalClose } = {}) 
                 <div className="flex-1 overflow-y-auto modal-scrollbar px-5 py-4 space-y-4" data-lenis-prevent>
                   <div>
                     <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-2">Built With</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {selectedProject.tech.map((t, i) => (
-                        <Badge
-                          key={i}
-                          variant="outline"
-                          className="text-xs px-2 py-0.5 h-auto font-medium bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800/50 text-yellow-700 dark:text-yellow-400"
-                        >
-                          {t}
-                        </Badge>
-                      ))}
-                    </div>
+                    <TechTagList key={selectedProject.title} tech={selectedProject.tech} />
                   </div>
 
                   {selectedProject.highlights?.length > 0 && (

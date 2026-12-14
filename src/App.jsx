@@ -6,6 +6,7 @@ import { heroData, projectsData, skillsData, certificationsData, contactData } f
 import { iconMap } from './utils/iconMap';
 import { useDarkMode } from './context/DarkModeContext';
 import FloatingNav from './components/FloatingNav';
+import TechTag from './components/TechTag';
 const Chatbot = lazy(() => import('./components/Chatbot'));
 import MobileLayout from './components/MobileLayout';
 import CustomCursor from './components/CustomCursor';
@@ -196,14 +197,10 @@ const ProjectsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => {
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{project.role}</p>
               <div className="flex gap-1 max-xl:gap-0.5 mt-1.5 overflow-hidden whitespace-nowrap">
                 {project.tech.slice(0, 3).map(t => (
-                  <span key={t} className="text-xs px-1.5 max-xl:px-1 py-[2px] rounded-md bg-yellow-400/15 dark:bg-yellow-400/10 text-yellow-700 dark:text-yellow-400 font-semibold">
-                    {t}
-                  </span>
+                  <TechTag key={t} size="sm" className="max-xl:px-1">{t}</TechTag>
                 ))}
                 {project.tech.length > 3 && (
-                  <span className="text-xs px-1.5 max-xl:px-1 py-[2px] rounded-md bg-gray-200 dark:bg-white/6 text-gray-500 dark:text-gray-400 font-semibold tabular-nums">
-                    +{project.tech.length - 3}
-                  </span>
+                  <TechTag size="sm" muted className="max-xl:px-1">+{project.tech.length - 3}</TechTag>
                 )}
               </div>
             </div>
@@ -256,14 +253,10 @@ const TabletProjectsPanel = ({ onOpenModal }) => (
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{project.role}</p>
             <div className="flex gap-1 mt-1.5 flex-wrap">
               {project.tech.slice(0, 3).map(t => (
-                <span key={t} className="text-xs px-1.5 py-[2px] rounded-md bg-yellow-400/15 dark:bg-yellow-400/10 text-yellow-700 dark:text-yellow-400 font-semibold">
-                  {t}
-                </span>
+                <TechTag key={t} size="sm">{t}</TechTag>
               ))}
               {project.tech.length > 3 && (
-                <span className="text-xs px-1.5 py-[2px] rounded-md bg-gray-200 dark:bg-white/6 text-gray-500 dark:text-gray-400 font-semibold tabular-nums">
-                  +{project.tech.length - 3}
-                </span>
+                <TechTag size="sm" muted>+{project.tech.length - 3}</TechTag>
               )}
             </div>
           </div>

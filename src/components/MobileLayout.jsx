@@ -10,7 +10,7 @@ import { heroData, projectsData, projectGroups, skillsData, certificationsData, 
 import { iconMap } from '../utils/iconMap';
 import { useDarkMode } from '../context/DarkModeContext';
 import { useStableViewportHeight } from '../hooks/useStableViewportHeight';
-import { Badge } from './ui/badge';
+import { TechTagList } from './TechTag';
 
 
 
@@ -150,12 +150,8 @@ const ProjectDetail = ({ project, onClose }) => {
         <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">{project.role}{project.period ? ` · ${project.period}` : ''}</p>
 
         <p className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-1.5">Built With</p>
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {project.tech.map(t => (
-            <Badge key={t} variant="outline" className="text-xs px-2 py-0.5 h-auto bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800/50 text-yellow-700 dark:text-yellow-400">
-              {t}
-            </Badge>
-          ))}
+        <div className="mb-4">
+          <TechTagList key={project.title} tech={project.tech} />
         </div>
 
         {project.highlights?.length > 0 && (

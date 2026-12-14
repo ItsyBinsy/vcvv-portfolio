@@ -11,7 +11,7 @@ const SWIPE_PX = 40;
 // Pauses while hovered or held, supports swipe on touch, and stays still for
 // visitors who prefer reduced motion. Clicking a slide opens it full screen.
 // Give it a `key` per project to restart.
-const Slideshow = ({ images, alt, useContain = false }) => {
+const Slideshow = ({ images, alt, useContain = false, noun = 'screenshot' }) => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -90,7 +90,7 @@ const Slideshow = ({ images, alt, useContain = false }) => {
         <motion.img
           key={images[index]}
           src={images[index]}
-          alt={`${alt} screenshot ${index + 1}`}
+          alt={count > 1 ? `${alt} ${noun} ${index + 1}` : alt}
           className={`absolute inset-0 w-full h-full ${useContain ? 'object-contain' : 'object-cover object-top'}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -101,7 +101,7 @@ const Slideshow = ({ images, alt, useContain = false }) => {
 
       <button
         onClick={() => setExpanded(true)}
-        aria-label="View screenshot full screen"
+        aria-label={`View ${noun} full screen`}
         className="absolute inset-0 w-full h-full cursor-zoom-in"
       >
         <span className="absolute top-2 left-2 w-7 h-7 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white">
@@ -121,10 +121,10 @@ const Slideshow = ({ images, alt, useContain = false }) => {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <DialogTitle className="sr-only">{alt} screenshots</DialogTitle>
+          <DialogTitle className="sr-only">{alt}</DialogTitle>
           <img
             src={images[index]}
-            alt={`${alt} screenshot ${index + 1}`}
+            alt={count > 1 ? `${alt} ${noun} ${index + 1}` : alt}
             onClick={() => step(1)}
             className="w-full h-full object-contain px-2 py-12"
           />

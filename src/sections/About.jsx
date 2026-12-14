@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import BentoCard from '../components/BentoCard';
 import Modal from '../components/Modal';
+import TechTag from '../components/TechTag';
 import { aboutData } from '../utils/data';
 import { MdChevronLeft, MdChevronRight, MdTimeline } from 'react-icons/md';
 
@@ -103,9 +104,7 @@ const About = () => {
 
                 {/* Subtitle Badge */}
                 <div className="mb-2 md:mb-3">
-                  <span className="px-2 md:px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-700">
-                    {card.subtitle}
-                  </span>
+                  <TechTag>{card.subtitle}</TechTag>
                 </div>
 
                 {/* Truncated Content */}
@@ -149,9 +148,7 @@ const About = () => {
           <div className="space-y-4">
             {/* Subtitle Badge */}
             <div>
-              <span className="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-700">
-                {selectedCard.subtitle}
-              </span>
+              <TechTag size="lg">{selectedCard.subtitle}</TechTag>
             </div>
 
             {/* Full Content */}

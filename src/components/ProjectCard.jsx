@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { MdOpenInNew, MdLock } from 'react-icons/md';
 import { SiGithub } from 'react-icons/si';
-import { Badge } from './ui/badge';
+import TechTag from './TechTag';
 
 const ProjectCard = ({
   title, role, period, tech, highlights, image, link, github, isPrivate,
@@ -84,19 +84,13 @@ const ProjectCard = ({
           )}
         </div>
 
-        {/* Tech Stack — shadcn Badge */}
+        {/* Tech Stack */}
         <div className="flex flex-wrap gap-1.5">
           {(compact ? tech.slice(0, 3) : tech).map((item, index) => (
-            <Badge
-              key={index}
-              variant="outline"
-              className="text-xs font-semibold bg-yellow-50 dark:bg-yellow-900/30 border-yellow-200 dark:border-yellow-700 text-yellow-700 dark:text-yellow-300"
-            >
-              {item}
-            </Badge>
+            <TechTag key={index}>{item}</TechTag>
           ))}
           {compact && tech.length > 3 && (
-            <span className="px-2 py-0.5 text-xs text-gray-500 dark:text-gray-400">+{tech.length - 3} more</span>
+            <span className="px-1.5 py-1 text-[11.5px] leading-none text-gray-500 dark:text-gray-400">+{tech.length - 3} more</span>
           )}
         </div>
 
