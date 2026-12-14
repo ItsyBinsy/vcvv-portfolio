@@ -24,7 +24,7 @@ export const skillsData = {
   // Featured skills for carousel (top skills to showcase)
   featured: [
     { name: "ReactJS", icon: "SiReact", description: "Main frontend framework. Shipped a quiz app at Blackfort, StudAI, Star Coloroof, and this portfolio." },
-    { name: "Next.js", icon: "SiNextdotjs", description: "Built Saan Tayo Kakain, a live PWA with real users, including API routes and dynamic OG images." },
+    { name: "Next.js", icon: "SiNextdotjs", description: "Built Saan Tayo Kakain, a live PWA, including API routes and dynamic OG images." },
     { name: "Node.js", icon: "SiNodedotjs", description: "Backend of StudAI: REST API, real-time quiz battles, and server-side scoring." },
     { name: "Express.js", icon: "SiExpress", description: "REST APIs for StudAI and Star Coloroof." },
     { name: "Laravel", icon: "SiLaravel", description: "Barangay 24/7: three-role access control, 7 models, deployed on DigitalOcean." },
@@ -49,7 +49,7 @@ export const skillsData = {
         { name: "CSS3", icon: "SiCss3", description: "Hand-written responsive layouts and animations, no framework needed." },
         { name: "JavaScript", icon: "SiJavascript", description: "Vanilla JS client storefront with no framework: 26 products, search, filtering, and swipe gestures." },
         { name: "ReactJS", icon: "SiReact", description: "Main frontend framework. Shipped a quiz app at Blackfort, StudAI, Star Coloroof, and this portfolio." },
-        { name: "Next.js", icon: "SiNextdotjs", description: "Built Saan Tayo Kakain, a live PWA with real users, including API routes and dynamic OG images." },
+        { name: "Next.js", icon: "SiNextdotjs", description: "Built Saan Tayo Kakain, a live PWA, including API routes and dynamic OG images." },
         { name: "AngularJS", icon: "SiAngular", description: "Role-based SPAs for Viva La Vigan and the FAST payroll system, on ASP.NET MVC." },
         { name: "Tailwind CSS", icon: "SiTailwindcss", description: "Default styling for every recent project, including dark mode and the full design system of this site." },
         { name: "Bootstrap", icon: "SiBootstrap", description: "Responsive layouts in early academic and client projects." },
@@ -206,7 +206,7 @@ export const projectsData = [
     period: "May 2026",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "Framer Motion", "Lottie", "Google Places API", "Upstash Redis", "Tally", "Playwright", "PWA", "Vercel"],
     highlights: [
-      "Built and shipped a GPS-based restaurant picker PWA with a custom design system, 3 interactive game modes with Framer Motion animations, Lottie loading screens, server-side API proxy, E2E test suite, and dynamic OG image generation. Live at saantayokakain.today with real users. End-to-end, from architecture to deployment.",
+      "Built and shipped a GPS-based restaurant picker PWA with a custom design system, 3 interactive game modes with Framer Motion animations, Lottie loading screens, server-side API proxy, E2E test suite, and dynamic OG image generation. Live at saantayokakain.today. End-to-end, from architecture to deployment.",
       "Architected a server-side API proxy with strict input allowlisting, radius validation, AbortController timeouts, and a per-IP rate limiter, then identified its serverless multi-instance weakness and migrated to Upstash Redis using INCR + EXPIRE for a shared atomic counter. Added a coordinate-bucketed cache (~1km grid, 15min TTL) so nearby users share results and redundant Google API calls are eliminated.",
       "Built a complete Playwright E2E suite covering all screens, edge cases, and back-button loopholes, including network route mocking, custom typed fixtures, localStorage injection for state manipulation, and mobile viewport testing at real phone dimensions.",
       "Solved a hydration race condition where Zustand persist middleware started empty on mount, causing redirect guards to fire on ghost data, fixed with a custom useHydrated hook using a lazy useState initializer and onFinishHydration subscription.",
