@@ -128,9 +128,11 @@ const Slideshow = ({ images, alt, useContain = false, noun = 'screenshot' }) => 
             onClick={() => step(1)}
             className="w-full h-full object-contain px-2 py-12"
           />
-          <span className="absolute top-4 left-4 text-xs font-medium text-white/70">
-            {index + 1} / {count}
-          </span>
+          {count > 1 && (
+            <span className="absolute top-4 left-4 text-xs font-medium text-white/70">
+              {index + 1} / {count}
+            </span>
+          )}
           <DialogPrimitive.Close
             aria-label="Close full screen"
             className="absolute top-2 right-2 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white"

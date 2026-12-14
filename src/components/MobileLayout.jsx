@@ -354,8 +354,8 @@ const CertsContent = () => {
       >
         {selectedCert && (
           <div className="px-5 py-5">
-            <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white dark:bg-white/4 border border-gray-100 dark:border-white/6 flex items-center justify-center mb-4">
-              <img src={selectedCert.preview || selectedCert.badge} alt="" className="h-full object-contain" loading="lazy" />
+            <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-white dark:bg-white/4 border border-gray-100 dark:border-white/6 mb-4">
+              <Slideshow key={selectedCert.name} images={[selectedCert.preview || selectedCert.badge]} alt={selectedCert.name} noun="certificate" useContain />
             </div>
             <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-snug mb-1">{selectedCert.name}</h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">{selectedCert.issuer} · {selectedCert.date}</p>
