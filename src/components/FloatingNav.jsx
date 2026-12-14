@@ -24,9 +24,9 @@ const REST = {
   wide: '40px 34px 38px 36px / 28px 30px 28px 30px',
 };
 const STRETCH = [
-  'scale(1.08) translateX(-3px) rotate(-1deg)',
-  'scale(1.06) translateY(-1px)',
-  'scale(1.08) translateX(3px) rotate(1deg)',
+  'scale(1.025, 1.08) translateX(-2px) rotate(-1deg)',
+  'scale(1.02, 1.06) translateY(-1px)',
+  'scale(1.025, 1.08) translateX(2px) rotate(1deg)',
 ];
 const SHAPES = {
   compact: [
@@ -109,8 +109,9 @@ const FloatingNav = ({ chatOpen, onChatToggle, onAsk }) => {
     if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
   };
 
+  // Sized from the screen edges, not 100vw, which in-app browsers can report wider than what is visible
   return (
-    <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 ${chatOpen ? '' : 'w-[calc(100vw-2rem)] max-w-md'}`}>
+    <div className={`fixed bottom-8 inset-x-5 mx-auto z-50 ${chatOpen ? 'w-fit' : 'max-w-md'}`}>
       <div className="touch-none" onFocus={() => setFocused(true)} onBlur={handleBlur}>
         {focused && !chatOpen && (
           <div className="absolute bottom-full left-0 right-0 mb-2 flex flex-wrap justify-center gap-1.5">

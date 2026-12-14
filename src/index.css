@@ -346,3 +346,5 @@ html.lenis {
     @apply font-sans;
   }
 }
+/* Nothing should ever make the page scroll sideways; it would push the fixed bottom bar off screen */
+html, body { overflow-x: clip; }
