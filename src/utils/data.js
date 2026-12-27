@@ -152,12 +152,13 @@ export const projectsData = [
     period: "July 2026 - Present",
     tech: ["C#", "ASP.NET Core", "Blazor WebAssembly", "MediatR (CQRS)", "Web API", "REST API", "Swagger", "Entity Framework Core", "MySQL", "SQL Server", "Telerik UI", "Azure DevOps"],
     highlights: [
-      "Owns full-stack feature delivery on HMBITS, an active healthcare platform tracking the full lifecycle of donor milk from registration through pasteurization and dispensing, with role-based access control separating staff, admin, and donor-facing experiences, moving from an internship bug-ticket role into shipping complete features end-to-end across a C#, ASP.NET Core Web API, and Blazor WebAssembly stack within a real Agile SDLC.",
-      "Led the effort to make the platform properly multi-tenant across milk banks, auditing and reworking data access, permissions, and reporting that originally assumed a single milk bank, so staff, records, and inventory are now correctly scoped and isolated per milk bank across the system.",
-      "Worked on a versioned dynamic form system powering donor screening, consent, and physical exam workflows, where every update to a form template is preserved as a new version rather than overwriting history, while gaining firsthand, production-grade experience writing Entity Framework Core migrations, seeding reference data, and caching API responses against an already-deployed database.",
-      "Introduced a split between In-System and Non-System inventory tracking, building a manual ledger system with Excel import and export for stock recorded outside the normal donation pipeline, plus a Total Bottles metric combining both into a single accurate total on the Inventory dashboard.",
-      "Diagnosed and resolved production issues reported by QA and a partner mobile team, including a deployment-only file-download failure and an Excel import flow that surfaced raw technical errors to end users, and separately delivered a donor email verification status feature surfaced as a clear visual indicator on the staff-facing Donors grid.",
-      "Collaborated across engineering, QA, and product each sprint, picking up backlog items and bug tickets, designing the approach, implementing and testing across the full stack, and documenting RESTful API endpoints with Swagger for the team."
+      "Owns full-stack features on HMBITS, a live healthcare platform that tracks donor milk from registration through pasteurization and dispensing, with role-based access for staff, admin, and donor-facing users. Moved from fixing internship bug tickets to shipping complete features across a C#, ASP.NET Core Web API, and Blazor WebAssembly stack in an Agile team",
+      "Led the multi-tenant rework across milk banks. Audited and reworked the data access, permissions, and reporting that assumed a single milk bank, so staff, records, and inventory are now scoped and isolated per milk bank",
+      "Worked on a versioned dynamic form system for donor screening, consent, and physical exam workflows. Every update to a form template is saved as a new version instead of overwriting history",
+      "Gained hands-on production experience writing Entity Framework Core migrations, seeding reference data, and caching API responses against an already-deployed database",
+      "Split inventory into In-System and Non-System tracking, with a manual ledger and Excel import and export for stock recorded outside the normal donation pipeline. Added a Total Bottles metric that combines both into one accurate total on the Inventory dashboard",
+      "Diagnosed and fixed production issues reported by QA and a partner mobile team, including a file download that failed only in deployment and an Excel import that showed raw technical errors to users. Also delivered a donor email verification status, shown as a clear visual indicator on the staff-facing Donors grid",
+      "Collaborated with engineering, QA, and product each sprint: picked up backlog items and bug tickets, designed the approach, implemented and tested across the full stack, and documented REST API endpoints with Swagger for the team"
     ],
     images: [
       "/images/HMBS1.webp",
@@ -178,12 +179,13 @@ export const projectsData = [
     period: "Aug - Dec 2025",
     tech: ["ReactJS", "Tailwind CSS", "Node.js", "Express.js", "MySQL", "Firebase", "DigitalOcean", "GitHub"],
     highlights: [
-      "Built a complete quiz platform covering manual creation, AI-powered quiz generation from note content, four question types including matching with partial credit, 6-digit share codes with cross-user import, unified leaderboards across original and imported quiz copies via shared quiz ID, and server-side scoring with daily cap enforcement",
-      "Implemented adaptive difficulty mode that dynamically reorders the question queue mid-quiz based on rolling accuracy every 2 questions, with difficulty-weighted scoring (Easy=1, Medium=2, Hard=3) and the full adaptive journey recorded per attempt for review",
-      "Built the real-time quiz battle system using Firebase Realtime Database for live score sync, emoji reactions, and per-player connection status, with a 5-minute disconnect grace period, reconnection resume, forfeit handling, and final results synced to MySQL in a single transaction",
-      "Hardened the quiz system against production edge cases including timer expiry race conditions, non-host start attempts rejected server-side, duplicate PIN retry loops, and graceful battle termination when the source quiz is deleted mid-game",
-      "Collaborated on QA by fixing bug tickets reported by the testing team and contributing to test case writing, participating in the full bug lifecycle from report to resolution",
-      "Designed and built an AI evaluation suite solo using the DeepEval framework with GPT-3.5-turbo as an LLM judge, testing note summarization and chatbot responses across 9 test cases using SummarizationMetric, FaithfulnessMetric, and AnswerRelevancyMetric with all 9 cases passed with scores synced to the Confident AI dashboard"
+      "Built a quiz platform with manual quiz creation, AI quiz generation from notes, and four question types, including matching with partial credit",
+      "Added 6-digit share codes with cross-user import, and unified leaderboards across original and imported copies through a shared quiz ID. Scoring runs server-side, with a daily cap enforced",
+      "Built an adaptive difficulty mode that reorders the question queue mid-quiz based on rolling accuracy, checked every 2 questions. Scoring is weighted by difficulty (Easy=1, Medium=2, Hard=3), and the full adaptive journey is recorded per attempt for review",
+      "Built real-time quiz battles on Firebase Realtime Database, with live score sync, emoji reactions, and per-player connection status. Disconnected players get a 5-minute grace period to reconnect and resume, forfeits are handled, and final results sync to MySQL in a single transaction",
+      "Hardened the quiz system against edge cases: timer expiry race conditions, non-host start attempts (rejected server-side), duplicate PIN retry loops, and battles that end cleanly when the source quiz is deleted mid-game",
+      "Supported QA by fixing bug tickets from the testing team and helping write test cases, following each bug from report to resolution",
+      "Built an AI evaluation suite solo with DeepEval, using GPT-3.5-turbo as an LLM judge. It tests note summarization and chatbot responses across 9 test cases with SummarizationMetric, FaithfulnessMetric, and AnswerRelevancyMetric. All 9 passed, with scores synced to the Confident AI dashboard"
     ],
     images: [
       "/images/STDS1.webp",
@@ -206,12 +208,13 @@ export const projectsData = [
     period: "May 2026",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "Framer Motion", "Lottie", "Google Places API", "Upstash Redis", "Tally", "Playwright", "PWA", "Vercel"],
     highlights: [
-      "Built and shipped a GPS-based restaurant picker PWA with a custom design system, 3 interactive game modes with Framer Motion animations, Lottie loading screens, server-side API proxy, E2E test suite, and dynamic OG image generation. Live at saantayokakain.today. End-to-end, from architecture to deployment.",
-      "Architected a server-side API proxy with strict input allowlisting, radius validation, AbortController timeouts, and a per-IP rate limiter, then identified its serverless multi-instance weakness and migrated to Upstash Redis using INCR + EXPIRE for a shared atomic counter. Added a coordinate-bucketed cache (~1km grid, 15min TTL) so nearby users share results and redundant Google API calls are eliminated.",
-      "Built a complete Playwright E2E suite covering all screens, edge cases, and back-button loopholes, including network route mocking, custom typed fixtures, localStorage injection for state manipulation, and mobile viewport testing at real phone dimensions.",
-      "Solved a hydration race condition where Zustand persist middleware started empty on mount, causing redirect guards to fire on ghost data, fixed with a custom useHydrated hook using a lazy useState initializer and onFinishHydration subscription.",
-      "Engineered a contextual feedback trigger using Tally's JS SDK that fires once after users return from Google Maps directions, using visibilitychange and a 15s idle fallback, never repeating after submit.",
-      "Built dynamic OG image generation with Next.js ImageResponse and a custom font loaded via readFileSync, shipping proper Twitter card previews for social sharing without a third-party service.",
+      "Built and shipped a GPS-based restaurant picker PWA, live at saantayokakain.today. It has a custom design system, 3 game modes animated with Framer Motion, Lottie loading screens, a server-side API proxy, an E2E test suite, and dynamic OG images. Solo, from architecture to deployment",
+      "Built a server-side API proxy with input allowlisting, radius validation, AbortController timeouts, and a per-IP rate limiter. The in-memory limiter did not hold across serverless instances, so it moved to Upstash Redis with INCR + EXPIRE for one shared atomic counter",
+      "Added a coordinate-bucketed cache (~1km grid, 15min TTL) so nearby users share one result and redundant Google API calls are eliminated",
+      "Built a Playwright E2E suite covering all screens, edge cases, and back-button loopholes. It uses network route mocking, custom typed fixtures, localStorage injection to set up state, and mobile viewport tests at real phone dimensions",
+      "Fixed a hydration race condition: Zustand persist middleware started empty on mount, so redirect guards fired on ghost data. A custom useHydrated hook, built on a lazy useState initializer and an onFinishHydration subscription, holds them back until the stored state loads",
+      "Built a feedback prompt with Tally's JS SDK that opens once after a user returns from Google Maps directions. It detects the return with visibilitychange, falls back to a 15s idle timer, and never repeats after submit",
+      "Generated OG images dynamically with Next.js ImageResponse and a custom font loaded via readFileSync, so shared links show Twitter card previews without a third-party service"
     ],
     images: [
       "/images/STKS1.webp",
@@ -230,9 +233,11 @@ export const projectsData = [
     period: "Mar 2026 - May 2026, Dec 2026 - Present",
     tech: ["ReactJS", "Tailwind CSS", "REST API", "Strapi v5", "Azure DevOps", "GitHub"],
     highlights: [
-      "Retained on this client project after the internship and now its sole developer, owning features end to end across the React frontend and the Strapi CMS, including quiz sound effects with a saved mute setting and a timed bonus puzzle",
-      "Built a bonus picture puzzle after the last question, with its picture, time limit, and bonus stars set per quiz in Strapi, slicing the image into a 3x3 board with CSS background positioning and a Fisher-Yates shuffle, and saving the start timestamp instead of the seconds left so a refresh cannot reset the clock. Added a PuzzlePending quiz status that becomes Completed only when the puzzle is solved or time runs out, so streaks, total stars, and rank update only when the player finishes",
-      "Translated the client's requests, sent informally over Messenger, into written work items with acceptance criteria and had them approved in a single pass, while collaborating on Figma designs and building them into production-ready React components, adapting to client feedback throughout the design-to-code workflow across a real client project",
+      "Stayed on this client project after the internship and is now its sole developer, owning features end to end across the React frontend and the Strapi CMS, including quiz sound effects with a saved mute setting and a bonus puzzle",
+      "Built a bonus picture puzzle after the last question, with its picture, time limit, and bonus stars set per quiz in Strapi. The image is cut into a 3x3 board with CSS background positioning and shuffled with Fisher-Yates",
+      "Saved the puzzle's start time instead of the seconds left, so a refresh cannot reset the clock. Added a PuzzlePending quiz status that becomes Completed only when the puzzle is solved or time runs out, so streaks, total stars, and rank update only when the player finishes",
+      "Turned the client's informal requests, sent over Messenger, into written work items with acceptance criteria, approved in a single pass",
+      "Collaborated on Figma designs and built them into production-ready React components, adapting to client feedback throughout",
       "Worked in a professional Agile/Scrum team environment at a consulting firm, navigating Azure DevOps boards, resolving bug tickets, submitting PRs for code review, and shipping features across sprints alongside senior engineers",
       "Built the complete quiz frontend in React including multiple question formats (image-based, word cloud, pure text), countdown timers, star-based scoring, and localStorage persistence that saves progress on every answer so users on unstable connections never lose their session mid-quiz",
       "Consumed Strapi v5 REST API to fetch quiz content, gaining hands-on experience with headless CMS architecture, content schema design, and how media and relational fields are structured and served to a frontend"
@@ -291,11 +296,11 @@ export const projectsData = [
     period: "Feb 2026 - May 2026",
     tech: [".NET 9 Web API", "Blazor WebAssembly", "MediatR (CQRS)", "Telerik UI", "Entity Framework Core", "PostgreSQL", ".NET Aspire", "Docker", "Azure DevOps"],
     highlights: [
-      "Contributed to an active enterprise-scale timesheet and HR system as a full-stack intern, navigating a Clean Architecture codebase with CQRS, MediatR, and Blazor WebAssembly alongside senior engineers across multiple professional roles",
-      "Resolved bug tickets across the Blazor WebAssembly client and ASP.NET Core Web API backend, reading and adapting to the team's established code style and architecture patterns to deliver fixes within sprint estimates",
-      "Gained first-hand exposure to a professional Agile workflow using Azure DevOps, managing work items, submitting pull requests for code review, and meeting sprint-based delivery timelines for the first time outside of academic settings",
-      "Worked within a Docker-containerized development environment and observed .NET Aspire orchestration, building familiarity with how distributed systems are provisioned, configured, and run locally in an enterprise context",
-      "Navigated a 14-project Clean Architecture solution (Api, Client, Core, Infrastructure, Shared, Test, Tools layers), building practical understanding of how enterprise codebases separate concerns across bounded layers compared to the single-project academic apps built in school"
+      "Contributed to an enterprise timesheet and HR system as a full-stack intern, working in a Clean Architecture codebase with CQRS, MediatR, and Blazor WebAssembly alongside senior engineers",
+      "Fixed bug tickets across the Blazor WebAssembly client and the ASP.NET Core Web API, following the team's code style and architecture patterns, and delivered within sprint estimates",
+      "Worked in a professional Agile workflow for the first time outside school: managed work items in Azure DevOps, submitted pull requests for code review, and met sprint deadlines",
+      "Worked in a Docker-based development environment and observed .NET Aspire orchestration, learning how distributed systems are set up and run locally in an enterprise codebase",
+      "Worked across a 14-project Clean Architecture solution (Api, Client, Core, Infrastructure, Shared, Test, and Tools layers), learning how enterprise codebases separate concerns compared to the single-project apps built in school"
     ],
     images: ["/images/BFTS1.webp"],
     useContain: true,
@@ -309,10 +314,10 @@ export const projectsData = [
     period: "April - May 2026",
     tech: ["ASP.NET Core", "Blazor WebAssembly", "MediatR (CQRS)", "Entity Framework Core", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "GraphQL", "Strapi v5", "Azure DevOps"],
     highlights: [
-      "Resolved bug tickets across HMBITS (Human Milk Bank Information Tracking System), an active healthcare platform managing the end-to-end lifecycle of donor milk from registration and serological clearance through pasteurization, barcode-labeled inventory, and neonatal dispensing, built on Blazor WebAssembly and ASP.NET Core 8 with CQRS/MediatR and dual-database EF Core support for both MySQL and SQL Server.",
-      "Navigated a multi-project healthcare codebase with compliance-grade audit trailing across both the Web API and Identity Server, multi-bank role-based access control enforced through custom policy handlers, and hardware integrations for ZPL barcode label printing to Zebra printers in a cloud environment.",
-      "Built and wired CMS content for the BF Website Revamp about page, working inside a Next.js 19 and TypeScript frontend connected to a Strapi 5 headless CMS via GraphQL with auto-generated TypeScript types through graphql-codegen, where page sections are managed as dynamic zones in Strapi allowing editors to reorder content blocks without touching code.",
-      "Gained hands-on exposure to a production GraphQL and Strapi codegen pipeline with draft and preview mode wired to Strapi's live editing signal, alongside a component architecture separating full page blocks from reusable element-level primitives across all site pages."
+      "Resolved bug tickets on HMBITS (Human Milk Bank Information Tracking System), a healthcare platform that manages donor milk from registration and serological clearance through pasteurization, barcode-labeled inventory, and neonatal dispensing. It runs on Blazor WebAssembly and ASP.NET Core 8 with CQRS and MediatR, and supports both MySQL and SQL Server through Entity Framework Core",
+      "Worked in a multi-project healthcare codebase with audit trails across the Web API and Identity Server, multi-bank role-based access control enforced through custom policy handlers, and ZPL barcode label printing to Zebra printers from a cloud environment",
+      "Built the CMS content for the BF Website Revamp about page in a Next.js and TypeScript frontend connected to Strapi 5 through GraphQL, with TypeScript types generated by graphql-codegen. Page sections are Strapi dynamic zones, so editors can reorder content blocks without touching code",
+      "Learned a production GraphQL and Strapi codegen pipeline, with draft and preview mode wired to Strapi's live editing signal, and a component structure that separates full page blocks from reusable element-level components across all site pages"
     ],
     images: ["/images/BFIS1.webp"],
     useContain: true,
