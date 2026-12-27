@@ -226,11 +226,13 @@ export const projectsData = [
   {
     title: "The Learning Library Daily Drill (WikayGaling) - Filipino Vocabulary Quiz App",
     category: "blackfort",
-    role: "Software Engineer Intern (Full-Stack) · Blackfort Consulting PH",
-    period: "Mar 2026 - May 2026",
+    role: "Software Engineer Intern, then Software Engineer (Full-Stack) · Blackfort Consulting PH",
+    period: "Mar 2026 - May 2026, Dec 2026 - Present",
     tech: ["ReactJS", "Tailwind CSS", "REST API", "Strapi v5", "Azure DevOps", "GitHub"],
     highlights: [
-      "Collaborated on Figma designs and translated them into production-ready React components, adapting to client feedback and requests throughout the design-to-code workflow across a real client project",
+      "Retained on this client project after the internship and now its sole developer, owning features end to end across the React frontend and the Strapi CMS, including quiz sound effects with a saved mute setting and a timed bonus puzzle",
+      "Built a bonus picture puzzle after the last question, with its picture, time limit, and bonus stars set per quiz in Strapi, slicing the image into a 3x3 board with CSS background positioning and a Fisher-Yates shuffle, and saving the start timestamp instead of the seconds left so a refresh cannot reset the clock. Added a PuzzlePending quiz status that becomes Completed only when the puzzle is solved or time runs out, so streaks, total stars, and rank update only when the player finishes",
+      "Translated the client's requests, sent informally over Messenger, into written work items with acceptance criteria and had them approved in a single pass, while collaborating on Figma designs and building them into production-ready React components, adapting to client feedback throughout the design-to-code workflow across a real client project",
       "Worked in a professional Agile/Scrum team environment at a consulting firm, navigating Azure DevOps boards, resolving bug tickets, submitting PRs for code review, and shipping features across sprints alongside senior engineers",
       "Built the complete quiz frontend in React including multiple question formats (image-based, word cloud, pure text), countdown timers, star-based scoring, and localStorage persistence that saves progress on every answer so users on unstable connections never lose their session mid-quiz",
       "Consumed Strapi v5 REST API to fetch quiz content, gaining hands-on experience with headless CMS architecture, content schema design, and how media and relational fields are structured and served to a frontend"
