@@ -259,11 +259,11 @@ export const projectsData = [
     period: "Jun 2026 - Dec 2026",
     tech: ["JavaScript", "HTML5", "CSS3", "GSAP", "Vercel", "GitHub"],
     highlights: [
-      "Built and shipped a mobile-first storefront for a client in vanilla JavaScript with no framework or build step, rendering a catalog of 26 products and 49 plans from a single data file, so adding a product or changing a plan is a data edit instead of a markup change.",
-      "Built the pricelist browsing flow with category tabs, live search, and a see-more limit, where the plan picked in the mobile sheet sets a pre-filled Telegram order message so buyers reach the seller with the product and tier already written.",
-      "Engineered a mobile bottom sheet for plan selection with swipe-to-dismiss, ignoring horizontal gestures and dragging only when the list is scrolled to the top, then fixed a scroll jump on close by replacing a position:fixed body lock with a class-based overflow lock.",
-      "Handled real mobile browser quirks, including a JavaScript-measured viewport height fallback for browsers without svh units, in-app browser detection for Facebook, Instagram, and Telegram, and skipping the hero video on data-saver or 2G connections.",
-      "Added GSAP ScrollTrigger entrance animations that respect reduced-motion preferences, native dialog FAQ modals sized with dynamic viewport units, and security headers including a Content Security Policy configured in Vercel.",
+      "Built and shipped a mobile-first storefront for a client in vanilla JavaScript, with no framework or build step. A catalog of 26 products and 49 plans renders from a single data file, so adding a product or changing a plan is a data edit, not a markup change",
+      "Built the pricelist browsing flow with category tabs, live search, and a see-more limit. The plan picked in the mobile sheet fills in a Telegram order message, so buyers reach the seller with the product and tier already written",
+      "Built a mobile bottom sheet for plan selection with swipe-to-dismiss. It ignores horizontal gestures and drags only when the list is scrolled to the top. Fixed a scroll jump on close by replacing a position:fixed body lock with a class-based overflow lock",
+      "Handled mobile browser quirks: a JavaScript-measured viewport height fallback for browsers without svh units, in-app browser detection for Facebook, Instagram, and Telegram, and no hero video on data-saver or 2G connections",
+      "Added GSAP ScrollTrigger entrance animations that respect reduced-motion preferences, native dialog FAQ modals sized with dynamic viewport units, and security headers, including a Content Security Policy, configured in Vercel"
     ],
     images: ["/images/DSS1.webp", "/images/DSS2.webp"],
     useContain: true,
@@ -277,11 +277,11 @@ export const projectsData = [
     period: "May 2026",
     tech: ["Flutter", "Dart", "Cloud Firestore", "Firebase Authentication", "Firebase Storage", "GitHub"],
     highlights: [
-      "Led a 3-person team through a full mobile app lifecycle, from wireframes and mockups to a working Flutter build, overseeing architecture decisions, NoSQL schema design, and overall code quality",
-      "Built a multi-parameter real-time search across name, category, and star rating using Cloud Firestore composite queries, with results updating live as users type",
-      "Implemented an automated rating aggregation system using Firestore listeners that recalculates and propagates restaurant average ratings instantly on every new review submission",
-      "Handled cross-document data cascading so profile picture updates reflect across all existing review documents, maintaining data consistency without a traditional backend",
-      "Integrated Firebase Authentication with Google Sign-In and email/password login, Cloud Firestore for real-time data, and Firebase Storage for photo uploads, covering the full Firebase suite across auth, database, and storage"
+      "Led a 3-person team from wireframes and mockups to a working Flutter build, and owned architecture decisions, NoSQL schema design, and code quality",
+      "Built real-time search across name, category, and star rating with Cloud Firestore composite queries, with results updating as users type",
+      "Built automatic rating aggregation with Firestore listeners, so a restaurant's average rating is recalculated on every new review",
+      "Cascaded profile picture updates across all existing review documents, keeping data consistent without a traditional backend",
+      "Integrated Firebase Authentication (Google Sign-In and email/password), Cloud Firestore for real-time data, and Firebase Storage for photo uploads"
     ],
     images: ["/images/NAMS1.webp", "/images/NAMS2.webp", "/images/NAMS3.webp"],
     useContain: true,
@@ -331,10 +331,10 @@ export const projectsData = [
     period: "Dec 2025",
     tech: ["ReactJS", "React Router v7", "Tailwind CSS", "Framer Motion", "Axios", "Node.js", "Express", "Nodemailer", "GitHub"],
     highlights: [
-      "Built a multi-page React application for a real construction materials supplier, defended as an academic final requirement, with full client-side routing using React Router v7, implementing protected admin routes with a custom AuthContext, useContext, and ProtectedRoute pattern that redirects unauthenticated users back to their intended destination after login",
-      "Applied core React patterns throughout including useState for local UI state, useEffect with cleanup functions for event listeners and timers, useRef for click-outside modal detection, lifting state up between parent and child components, and controlled form inputs with inline validation",
-      "Built a product catalog with real-time search, multi-select category filtering, a detail modal with scroll lock and keyboard close, and parallel data fetching using Promise.all to avoid sequential waterfall requests",
-      "Connected the frontend to three Node.js servers handling REST data (JSON Server), email delivery (Nodemailer with HTML templates), and image uploads (Multer with MIME validation), integrating all three via Axios"
+      "Built a multi-page React app for a real construction materials supplier, defended as an academic final requirement, with client-side routing in React Router v7. Admin routes are protected with a custom AuthContext and a ProtectedRoute that sends users back to their intended page after login",
+      "Used core React patterns throughout: useState for local UI state, useEffect with cleanup for event listeners and timers, useRef for click-outside modal detection, lifted state between parent and child components, and controlled form inputs with inline validation",
+      "Built a product catalog with live search, multi-select category filtering, and a detail modal with scroll lock and keyboard close. Data loads in parallel with Promise.all to avoid sequential waterfall requests",
+      "Connected the frontend through Axios to three Node.js servers: REST data (JSON Server), email delivery (Nodemailer with HTML templates), and image uploads (Multer with MIME validation)"
     ],
     images: ["/images/STRS1.webp"],
     useContain: true,
@@ -349,9 +349,9 @@ export const projectsData = [
     period: "Dec 2025",
     tech: ["Laravel", "Bootstrap", "MySQL", "DigitalOcean", "GitHub"],
     highlights: [
-      "Built a role-based access control system with three user tiers (admin, employee, resident) using Laravel middleware and route grouping, applying authentication and authorization patterns in a real multi-user application context",
-      "Designed and managed database layer using Laravel migrations, Eloquent ORM, and seeders across 7 models and 15 migrations, implementing soft deletes for record archiving and relational data modeling for a government use case",
-      "Containerized the application with Docker and deployed to DigitalOcean App Platform with a managed MySQL 8 database and auto-deploy on push to main"
+      "Built role-based access control for three user tiers (admin, employee, resident) with Laravel middleware and route grouping",
+      "Designed the database layer with Laravel migrations, Eloquent ORM, and seeders across 7 models and 15 migrations, with soft deletes for record archiving, for a government use case",
+      "Containerized the app with Docker and deployed it to DigitalOcean App Platform with a managed MySQL 8 database and auto-deploy on push to main"
     ],
     images: ["/images/BRGS1.webp", "/images/BRGS2.webp"],
     useContain: true,
@@ -366,10 +366,10 @@ export const projectsData = [
     period: "Sep 2024 - May 2025",
     tech: ["AngularJS", "HTML5", "CSS", "ASP.NET MVC", "MySQL", "GitHub"],
     highlights: [
-      "Built and defended the payroll management interface as a Software Engineering final requirement for a real company client (FAST Laboratories), developing employee record views, salary display modules, and payslip report screens using AngularJS and ASP.NET MVC, directly addressing the client's critical HR issues including inconsistent records, salary miscalculations, and processing delays",
-      "Designed entity-relationship diagrams and class diagrams during the system planning phase, translating business requirements into a structured data model before development",
-      "Conducted manual QA testing across payroll workflows, validating that UI outputs correctly reflected statutory deduction computations for SSS and PhilHealth, and tracked identified bugs through to resolution",
-      "Developed payroll report generation views and ensured accurate data presentation across employee records and salary summaries"
+      "Built and defended a payroll management interface as a Software Engineering final requirement for a real client, FAST Laboratories. Built employee record views, salary display modules, and payslip report screens with AngularJS and ASP.NET MVC, aimed at the client's HR problems: inconsistent records, salary miscalculations, and processing delays",
+      "Designed entity-relationship and class diagrams in the planning phase, turning business requirements into a data model before development",
+      "Ran manual QA across payroll workflows, checking that the UI matched the statutory deduction computations for SSS and PhilHealth, and tracked bugs through to resolution",
+      "Built payroll report views and checked that employee records and salary summaries displayed accurate data"
     ],
     images: ["/images/FSTS1.webp"],
     useContain: true,
@@ -384,7 +384,7 @@ export const projectsData = [
     period: "2026",
     tech: ["Flutter", "Dart"],
     highlights: [
-      "Built multiple Flutter mobile applications throughout a semester of mobile development coursework, applying core Dart and Flutter fundamentals including widgets, Scaffold, layouts, and navigation across recreations of real-world app interfaces"
+      "Built multiple Flutter apps over a semester of mobile coursework, recreating real-world app interfaces with core Dart and Flutter: widgets, Scaffold, layouts, and navigation"
     ],
     images: ["/images/FLTS1.webp"],
     link: null,
@@ -397,10 +397,10 @@ export const projectsData = [
     period: "2024",
     tech: ["C#", "ASP.NET MVC", "AngularJS", "Materialize CSS", "Entity Framework", "MySQL", "GitHub"],
     highlights: [
-      "Built a multi-role blogging and content management platform using ASP.NET MVC and AngularJS, with three access tiers (User, Writer, Admin) each routed to their own dashboard, views, and business logic, with Materialize CSS for the responsive UI",
-      "Designed the data layer using Entity Framework Code-First with segregated DbContexts per domain (users, blogs, comments) and kept data responsibilities separated across bounded contexts",
-      "Implemented status-based authentication where accounts cycle through pending, approved, and rejected states, with a role escalation flow that locks writer applicants in a pending state until processed through an admin moderation queue",
-      "Built full CRUD operations for blog posts and user management across both the ASP.NET MVC backend and the AngularJS frontend, writing the services, controllers, and async HTTP calls that connect the client to the server without full page refreshes"
+      "Built a multi-role blogging and content management platform with ASP.NET MVC and AngularJS. Three access tiers (User, Writer, Admin) each get their own dashboard, views, and business logic, with Materialize CSS for the responsive UI",
+      "Designed the data layer with Entity Framework Code-First and a separate DbContext per domain (users, blogs, comments), keeping data responsibilities separated",
+      "Built status-based authentication where accounts move through pending, approved, and rejected states. Writer applicants stay pending until an admin processes them in a moderation queue",
+      "Built full CRUD for blog posts and user management across the ASP.NET MVC backend and the AngularJS frontend, including the services, controllers, and async HTTP calls that update the page without a full refresh"
     ],
     images: ["/images/VLVS1.webp"],
     useContain: true,
@@ -414,9 +414,9 @@ export const projectsData = [
     period: "May-June 2026",
     tech: ["Software QA", "Software Testing"],
     highlights: [
-      "Tested a private-label jewelry dropshipping platform end-to-end, evaluating the store setup flow, branding asset generation, product catalog management, and Shopify integration for automated order fulfillment",
-      "Evaluated a browser-based webinar platform across all available modes and features including hosting, engagement tools, and audience interaction, delivering structured written feedback on usability, pain points, and improvement suggestions",
-      "Produced screen-recorded proof-of-testing sessions and written deliverables for two separate client platforms, documenting real user experience with actionable insights for each product team"
+      "Tested a private-label jewelry dropshipping platform end-to-end: store setup flow, branding asset generation, product catalog management, and Shopify integration for automated order fulfillment",
+      "Evaluated a browser-based webinar platform across all its modes and features, including hosting, engagement tools, and audience interaction, and wrote structured feedback on usability, pain points, and improvements",
+      "Recorded screen-captured testing sessions and written reports for two client platforms, documenting the user experience with actionable insights for each product team"
     ],
     images: ["/images/ST1.webp", "/images/ST.webp"],
     link: null,
@@ -429,8 +429,8 @@ export const projectsData = [
     period: "2024",
     tech: ["Android Studio", "Kotlin", "XML Layouts"],
     highlights: [
-      "Built multiple Android applications in Kotlin using Android Studio throughout a semester of mobile development coursework, recreating responsive UI patterns from popular apps",
-      "Applied Android fundamentals including XML layouts, responsive grid-based content browsing, visual navigation, and user profile management across multiple hands-on laboratory exercises"
+      "Built multiple Android apps in Kotlin with Android Studio over a semester of mobile coursework, recreating responsive UI patterns from popular apps",
+      "Applied Android fundamentals across hands-on lab exercises: XML layouts, responsive grid-based content browsing, visual navigation, and user profile management"
     ],
     images: ["/images/ANDS1.webp"],
     useContain: true,
@@ -445,9 +445,9 @@ export const projectsData = [
     period: "2023",
     tech: ["HTML5", "CSS", "JavaScript", "Bootstrap", "MySQL"],
     highlights: [
-      "One of the earlier projects that shaped a full-stack approach, applying HTML5, CSS, JavaScript, Bootstrap, and MySQL end-to-end across responsive layouts, dynamic content, role-based access control (User, Writer, Admin), and database-backed user authentication",
-      "Collaborated in a team setting for a defended academic project, coordinating across members and delivering a working product under real academic pressure",
-      "Performed manual QA across all pages, catching UI inconsistencies and broken flows before the project defense"
+      "One of the earlier projects that shaped a full-stack approach. Used HTML5, CSS, JavaScript, Bootstrap, and MySQL end-to-end for responsive layouts, dynamic content, role-based access control (User, Writer, Admin), and database-backed user authentication",
+      "Worked in a team on a defended academic project, coordinating across members and delivering a working product",
+      "Ran manual QA across all pages and caught UI inconsistencies and broken flows before the project defense"
     ],
     images: ["/images/EMPS1.webp"],
     useContain: true,
