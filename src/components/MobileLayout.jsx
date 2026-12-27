@@ -64,17 +64,17 @@ const HeroScreen = ({ height, onScrollDown }) => {
         transition={{ delay: 0.15, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Tagline */}
-        <p className="text-white/70 text-xs tracking-widest uppercase mb-1.5" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>{heroData.tagline}</p>
+        <p className="font-mono text-white/70 text-xs tracking-widest uppercase mb-1.5" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>{heroData.tagline}</p>
 
         {/* Name */}
-        <h1 className={`font-extrabold text-white leading-[1.05] tracking-tight ${short ? 'mb-2' : 'mb-3'}`} style={{ fontSize: `clamp(2.25rem, min(14.5vw, ${height * 0.072}px), 3.75rem)`, textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+        <h1 className={`font-display font-medium text-white leading-[0.95] tracking-[-0.01em] ${short ? 'mb-2' : 'mb-3'}`} style={{ fontSize: `clamp(2.75rem, min(17.5vw, ${height * 0.088}px), 4.5rem)`, textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
           Vince Carl<br />Viaña
         </h1>
 
         {/* Role */}
         <div className={short ? 'mb-2' : 'mb-4'}>
           <p className="text-lg font-bold text-white leading-tight tracking-tight">Full-Stack Developer</p>
-          <p className="text-xs text-white/70 mt-0.5 font-medium">Web · Mobile · QA</p>
+          <p className="text-xs text-white/70 mt-0.5 font-medium" style={{ wordSpacing: "0.25em" }}>Web · Mobile · QA</p>
         </div>
 
         {/* Edu + CV row */}
@@ -532,7 +532,7 @@ const HomeScreen = ({ height }) => {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-1">Portfolio</p>
-        <p className="text-lg font-bold text-gray-900 dark:text-white">What would you like to see?</p>
+        <p className="font-display text-3xl font-medium tracking-[-0.01em] text-gray-900 dark:text-white">What would you like to see?</p>
       </motion.div>
 
       {/* 2×2 folder grid */}

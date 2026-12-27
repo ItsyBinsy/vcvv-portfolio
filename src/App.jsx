@@ -97,7 +97,7 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
             >
               {heroData.tagline}
             </motion.p>
-            <h1 className="text-2xl lg:text-3xl font-extrabold text-white leading-tight tracking-tight mb-2 overflow-hidden">
+            <h1 className="font-display font-medium text-3xl lg:text-5xl text-white leading-[0.95] tracking-[-0.01em] mb-2 overflow-hidden">
               {heroData.name.split(' ').map((word, i) => (
                 <motion.span
                   key={i}
@@ -115,7 +115,7 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
           <FadeIn delay={0.18}>
             <div className="mb-3">
               <p className="text-base font-bold text-white leading-tight tracking-tight">Full-Stack Developer</p>
-              <p className="text-xs text-white/70 mt-0.5 font-medium">Web · Mobile · QA</p>
+              <p className="text-xs text-white/70 mt-0.5 font-medium" style={{ wordSpacing: "0.25em" }}>Web · Mobile · QA</p>
             </div>
           </FadeIn>
 
