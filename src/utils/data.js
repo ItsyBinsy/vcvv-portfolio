@@ -382,7 +382,6 @@ export const projectsData = [
       "Built multiple Flutter mobile applications throughout a semester of mobile development coursework, applying core Dart and Flutter fundamentals including widgets, Scaffold, layouts, and navigation across recreations of real-world app interfaces"
     ],
     images: ["/images/FLTS1.webp"],
-    useContain: true,
     link: null,
     isPrivate: false,
   },
