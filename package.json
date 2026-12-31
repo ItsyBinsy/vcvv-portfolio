@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
-    "@fontsource-variable/fraunces": "^6.0.1",
     "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource/dm-mono": "^6.0.0",
     "@vercel/analytics": "^2.0.1",

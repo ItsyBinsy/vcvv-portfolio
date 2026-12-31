@@ -97,7 +97,7 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
             >
               {heroData.tagline}
             </motion.p>
-            <h1 className="font-display font-medium text-3xl lg:text-5xl text-white leading-[0.95] tracking-[-0.01em] mb-2 overflow-hidden">
+            <h1 className="font-display font-normal text-3xl lg:text-5xl text-white leading-[0.95] tracking-[-0.01em] mb-2 overflow-hidden">
               {heroData.name.split(' ').map((word, i) => (
                 <motion.span
                   key={i}

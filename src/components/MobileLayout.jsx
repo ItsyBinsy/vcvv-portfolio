@@ -67,7 +67,7 @@ const HeroScreen = ({ height, onScrollDown }) => {
         <p className="font-mono text-white/70 text-xs tracking-widest uppercase mb-1.5" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>{heroData.tagline}</p>
 
         {/* Name */}
-        <h1 className={`font-display font-medium text-white leading-[0.95] tracking-[-0.01em] ${short ? 'mb-2' : 'mb-3'}`} style={{ fontSize: `clamp(2.75rem, min(17.5vw, ${height * 0.088}px), 4.5rem)`, textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+        <h1 className={`font-display font-normal text-white leading-[0.95] tracking-[-0.01em] ${short ? 'mb-2' : 'mb-3'}`} style={{ fontSize: `clamp(2.75rem, min(16.5vw, ${height * 0.088}px), 4.5rem)`, textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
           Vince Carl<br />Viaña
         </h1>
 
@@ -532,7 +532,7 @@ const HomeScreen = ({ height }) => {
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-1">Portfolio</p>
-        <p className="font-display text-3xl font-medium tracking-[-0.01em] text-gray-900 dark:text-white">What would you like to see?</p>
+        <p className="font-display text-3xl font-normal text-balance tracking-[-0.01em] text-gray-900 dark:text-white">What would you like to see?</p>
       </motion.div>
 
       {/* 2×2 folder grid */}
