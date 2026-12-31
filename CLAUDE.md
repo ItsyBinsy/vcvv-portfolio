@@ -13,6 +13,6 @@ React 19 + Vite 7 + Tailwind v4 portfolio with an AI chatbot. See README.md for 
 - Chatbot backend is `api/chat.js` on Vercel (needs `OPENAI_API_KEY`; leave `VITE_API_URL` unset). The old AWS Lambda setup is dormant, see README "Hosting history".
 - Chatbot behavior text and `TOP_PROJECT_TITLES` live in `scripts/system-prompt.js`, shared by the build and `api/chat.js`.
 - Component file is `Chatbot.jsx` (git is case-sensitive about this; imports must match).
-- Desktop layout lives in `App.jsx`; mobile in `components/MobileLayout.jsx`. UI changes usually need both.
+- Desktop layout lives in `components/DesktopSplit.jsx`; tablet in `App.jsx`; mobile in `components/MobileLayout.jsx`. UI changes usually need both.
 - Pushing to `main` deploys through Vercel. Don't push without being asked.
 - Images in `public/images` ship as PNG/JPG plus `.webp`; add both.

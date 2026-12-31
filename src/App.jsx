@@ -10,42 +10,23 @@ import TechTag from './components/TechTag';
 const Chatbot = lazy(() => import('./components/Chatbot'));
 import MobileLayout from './components/MobileLayout';
 import CustomCursor from './components/CustomCursor';
+import DesktopSplit, { SPLIT_PANEL_WIDTH } from './components/DesktopSplit';
 import Projects from './sections/Projects';
 import Skills from './sections/Skills';
 import Certifications from './sections/Certifications';
 
 
 // ── Panel shell ───────────────────────────────────────────────────
-const Panel = ({ id, children, className = '', onClick, role, tabIndex, hoveredPanel, setHoveredPanel }) => {
-  const isHovered = hoveredPanel === id;
-  const anyHovered = hoveredPanel !== null;
-
-  return (
-    <motion.div
-      className={`h-full rounded-2xl border bg-white dark:bg-[#111111] p-3 xl:p-4 flex flex-col overflow-hidden ${onClick ? 'cursor-pointer' : ''} ${className}`}
-      style={{ willChange: 'transform, opacity, filter' }}
-      animate={{
-        scale: anyHovered ? (isHovered ? 1.018 : 0.97) : 1,
-        opacity: anyHovered ? (isHovered ? 1 : 0.38) : 1,
-        filter: anyHovered
-          ? isHovered
-            ? 'blur(0px) brightness(1)'
-            : 'blur(0.5px) brightness(0.85)'
-          : 'blur(0px) brightness(1)',
-        y: isHovered ? -3 : 0,
-      }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      // Mouse only: a tap fires an enter with no matching leave, leaving cards stuck faded
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setHoveredPanel?.(id)}
-      onPointerLeave={(e) => e.pointerType === 'mouse' && setHoveredPanel?.(null)}
-      onClick={onClick}
-      role={role}
-      tabIndex={tabIndex}
-    >
-      {children}
-    </motion.div>
-  );
-};
+const Panel = ({ children, className = '', onClick, role, tabIndex }) => (
+  <div
+    className={`h-full rounded-2xl border bg-white dark:bg-[#111111] p-3 xl:p-4 flex flex-col overflow-hidden ${onClick ? 'cursor-pointer' : ''} ${className}`}
+    onClick={onClick}
+    role={role}
+    tabIndex={tabIndex}
+  >
+    {children}
+  </div>
+);
 
 const PanelLabel = ({ children }) => (
   <p className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 leading-none">{children}</p>
@@ -64,11 +45,11 @@ const FadeIn = ({ children, delay = 0, className = '' }) => (
 
 
 // ── HERO panel ────────────────────────────────────────────────────
-const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
+const HeroPanel = () => {
   const { isDarkMode } = useDarkMode();
 
   return (
-    <Panel id="hero" hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} className="!p-0 relative overflow-hidden">
+    <Panel className="!p-0 relative overflow-hidden">
       {/* Full-bleed photo */}
       <div className="absolute inset-0">
         <img
@@ -152,66 +133,6 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
   );
 };
 
-// ── PROJECTS panel ────────────────────────────────────────────────
-const ProjectsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => {
-
-  return (
-    <Panel id="projects" hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} className="col-span-2 row-span-2">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-1.5">
-          <MdWorkOutline className="w-3 h-3 text-amber-600/70 dark:text-yellow-500/70" />
-          <PanelLabel>Projects</PanelLabel>
-        </div>
-        {projectsData.length > 2 && (
-          <button
-            onClick={() => onOpenModal(0)}
-            className="text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-yellow-600 dark:hover:text-yellow-500 transition-colors"
-          >
-            +{projectsData.length - 2} more →
-          </button>
-        )}
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 flex-1 min-h-0">
-        {projectsData.slice(0, 2).map((project, i) => (
-          <motion.div
-            key={project.title}
-            className="group flex flex-col rounded-xl border border-gray-100 dark:border-white/6 hover:border-gray-200 dark:hover:border-white/12 bg-gray-50 dark:bg-white/3 hover:bg-gray-100/60 dark:hover:bg-white/5 transition-all duration-200 cursor-pointer overflow-hidden"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => onOpenModal(i)}
-          >
-            {/* Image top half */}
-            <div className="w-full flex-1 min-h-0 bg-gray-100 dark:bg-white/6 overflow-hidden">
-              {project.images?.[0]
-                ? <img src={project.images[0]} alt="" className="w-full h-full object-cover object-top" loading="lazy" />
-                : <div className="w-full h-full bg-gradient-to-br from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/20" />
-              }
-            </div>
-            {/* Info bottom — fixed height so both cards have equal image area */}
-            <div className="flex-shrink-0 px-3 py-2.5" style={{ height: '90px' }}>
-              <p className="text-sm font-bold text-gray-800 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors truncate">
-                {project.title}
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">{project.role}</p>
-              <div className="flex gap-1 max-xl:gap-0.5 mt-1.5 overflow-hidden whitespace-nowrap">
-                {project.tech.slice(0, 3).map(t => (
-                  <TechTag key={t} size="sm" className="max-xl:px-1">{t}</TechTag>
-                ))}
-                {project.tech.length > 3 && (
-                  <TechTag size="sm" muted className="max-xl:px-1">+{project.tech.length - 3}</TechTag>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-    </Panel>
-  );
-};
-
 // ── TABLET PROJECTS panel (aspect-ratio images, no stretch) ──────
 const TabletProjectsPanel = ({ onOpenModal }) => (
   <div className="rounded-2xl border border-gray-100 dark:border-white/6 bg-white dark:bg-[#111111] p-4">
@@ -267,12 +188,12 @@ const TabletProjectsPanel = ({ onOpenModal }) => (
 );
 
 // ── SKILLS panel ──────────────────────────────────────────────────
-const SkillsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => {
+const SkillsPanel = ({ onOpenModal }) => {
   const topSkills = skillsData.featured.slice(0, 8);
   const totalCount = skillsData.categories.reduce((s, c) => s + c.skills.length, 0);
 
   return (
-    <Panel id="skills" hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} onClick={onOpenModal} role="button" tabIndex={0}>
+    <Panel onClick={onOpenModal} role="button" tabIndex={0}>
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
           <MdCode className="w-3 h-3 text-amber-600/70 dark:text-yellow-500/70" />
@@ -302,8 +223,8 @@ const SkillsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => {
 };
 
 // ── CERTS panel ───────────────────────────────────────────────────
-const CertsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => (
-  <Panel id="certs" hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} onClick={onOpenModal} role="button" tabIndex={0}>
+const CertsPanel = ({ onOpenModal }) => (
+  <Panel onClick={onOpenModal} role="button" tabIndex={0}>
     <div className="flex items-center justify-between mb-2">
       <div className="flex items-center gap-1.5">
         <MdVerified className="w-3 h-3 text-amber-600/70 dark:text-yellow-500/70" />
@@ -337,8 +258,8 @@ const CertsPanel = ({ onOpenModal, hoveredPanel, setHoveredPanel }) => (
 );
 
 // ── CONTACT panel ─────────────────────────────────────────────────
-const ContactPanel = ({ hoveredPanel, setHoveredPanel }) => (
-  <Panel id="contact" hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel}>
+const ContactPanel = () => (
+  <Panel>
     <div className="flex items-center gap-1.5 mb-3">
       <MdAlternateEmail className="w-3 h-3 text-amber-600/70 dark:text-yellow-500/70 flex-shrink-0" />
       <PanelLabel>Contact</PanelLabel>
@@ -390,15 +311,10 @@ function App() {
   const [projectIndex, setProjectIndex] = useState(0);
   const [isSkillsOpen, setIsSkillsOpen] = useState(false);
   const [isCertsOpen, setIsCertsOpen] = useState(false);
-  const [hoveredPanel, setHoveredPanel] = useState(null);
   const layoutSize = useLayoutSize();
   useCursorSpotlight();
+  const isDesktop = layoutSize === 'desktop';
 
-  // The dashboard stops receiving pointer events under a modal, so clear the hover first
-  const openModal = (setOpen) => {
-    setHoveredPanel(null);
-    setOpen(true);
-  };
   const closeChat = () => {
     setIsChatOpen(false);
     setAsk(null);
@@ -409,7 +325,7 @@ function App() {
   };
   const openProjects = (index) => {
     setProjectIndex(index);
-    openModal(setIsProjectsOpen);
+    setIsProjectsOpen(true);
   };
 
   const anyModalOpen = isProjectsOpen || isSkillsOpen || isCertsOpen;
@@ -425,7 +341,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#080808] transition-colors duration-300">
       <CustomCursor />
-      <FloatingNav chatOpen={isChatOpen} onChatToggle={closeChat} onAsk={handleAsk} />
+      <FloatingNav chatOpen={isChatOpen} onChatToggle={closeChat} onAsk={handleAsk} style={isDesktop && !isChatOpen ? { left: `calc(${SPLIT_PANEL_WIDTH} + 1.25rem)` } : undefined} />
       {isChatOpen && (
         <Suspense fallback={null}>
           <Chatbot isOpen={isChatOpen} onClose={closeChat} ask={ask} />
@@ -453,7 +369,7 @@ function App() {
         {/* Left — hero, sticky full height — enters first */}
         <div className="flex-shrink-0 h-full" style={{ width: 'clamp(200px, 36%, 280px)' }}>
           <FadeIn delay={0.05} className="h-full">
-            <HeroPanel hoveredPanel={null} setHoveredPanel={null} />
+            <HeroPanel />
           </FadeIn>
         </div>
 
@@ -467,68 +383,29 @@ function App() {
           {/* Skills + Certs */}
           <div className="flex-1 grid grid-cols-2 min-h-0" style={{ gap: 'clamp(8px,1vw,12px)' }}>
             <FadeIn delay={0.28} className="h-full">
-              <SkillsPanel onOpenModal={() => openModal(setIsSkillsOpen)} hoveredPanel={null} setHoveredPanel={null} />
+              <SkillsPanel onOpenModal={() => setIsSkillsOpen(true)} />
             </FadeIn>
             <FadeIn delay={0.34} className="h-full">
-              <CertsPanel onOpenModal={() => openModal(setIsCertsOpen)} hoveredPanel={null} setHoveredPanel={null} />
+              <CertsPanel onOpenModal={() => setIsCertsOpen(true)} />
             </FadeIn>
           </div>
 
           {/* Contact */}
           <FadeIn delay={0.4}>
-            <ContactPanel hoveredPanel={null} setHoveredPanel={null} />
+            <ContactPanel />
           </FadeIn>
         </div>
       </div>
       )}
 
-      {/* Desktop dashboard (1024px+) */}
-      {layoutSize === 'desktop' && (
-      <div
-        className="p-5 lg:p-6 flex items-center"
-        style={{ height: '100vh', paddingBottom: '112px', overflow: 'hidden', pointerEvents: anyModalOpen ? 'none' : 'auto' }}
-      >
-        <div
-          className="w-full max-w-5xl xl:max-w-7xl mx-auto h-full max-h-[660px] grid gap-2.5"
-          style={{
-            gridTemplateColumns: '1fr 2fr',
-            gridTemplateRows: '1fr 232px',
-          }}
-        >
-          {/* Hero — left, full height — enters first */}
-          <div style={{ gridColumn: '1', gridRow: '1 / 3' }} className="min-h-0">
-            <FadeIn delay={0.05} className="h-full">
-              <HeroPanel hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} />
-            </FadeIn>
-          </div>
-
-          {/* Projects — right top — right column wave starts here */}
-          <div style={{ gridColumn: '2', gridRow: '1' }} className="min-h-0">
-            <FadeIn delay={0.2} className="h-full">
-              <ProjectsPanel
-                onOpenModal={openProjects}
-                hoveredPanel={hoveredPanel}
-                setHoveredPanel={setHoveredPanel}
-              />
-            </FadeIn>
-          </div>
-
-          {/* Bottom row — tight stagger, same wave as projects */}
-          <div style={{ gridColumn: '2', gridRow: '2' }}>
-            <div className="grid grid-cols-3 gap-2.5 h-full">
-              <FadeIn delay={0.28} className="h-full">
-                <SkillsPanel onOpenModal={() => openModal(setIsSkillsOpen)} hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} />
-              </FadeIn>
-              <FadeIn delay={0.34} className="h-full">
-                <CertsPanel onOpenModal={() => openModal(setIsCertsOpen)} hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} />
-              </FadeIn>
-              <FadeIn delay={0.4} className="h-full">
-                <ContactPanel hoveredPanel={hoveredPanel} setHoveredPanel={setHoveredPanel} />
-              </FadeIn>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Desktop split screen (1024px+) */}
+      {isDesktop && (
+        <DesktopSplit
+          onOpenProject={openProjects}
+          onOpenSkills={() => setIsSkillsOpen(true)}
+          onOpenCerts={() => setIsCertsOpen(true)}
+          inactive={anyModalOpen}
+        />
       )}
 
       {/* Modals */}

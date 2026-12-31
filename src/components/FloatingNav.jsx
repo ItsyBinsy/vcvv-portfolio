@@ -43,7 +43,7 @@ const SHAPES = {
 
 // Bottom bar: ask the AI from any screen, plus GitHub and the theme toggle.
 // While the chat is open the input gives way to a button that closes it.
-const FloatingNav = ({ chatOpen, onChatToggle, onAsk }) => {
+const FloatingNav = ({ chatOpen, onChatToggle, onAsk, style }) => {
   const [question, setQuestion] = useState('');
   const [focused, setFocused] = useState(false);
   const [activeIcon, setActiveIcon] = useState(null);
@@ -111,7 +111,7 @@ const FloatingNav = ({ chatOpen, onChatToggle, onAsk }) => {
 
   // Sized from the screen edges, not 100vw, which in-app browsers can report wider than what is visible
   return (
-    <div className={`fixed bottom-8 inset-x-5 mx-auto z-50 ${chatOpen ? 'w-fit' : 'max-w-md'}`}>
+    <div className={`fixed bottom-8 inset-x-5 mx-auto z-50 ${chatOpen ? 'w-fit' : 'max-w-md'}`} style={style}>
       <div className="touch-none" onFocus={() => setFocused(true)} onBlur={handleBlur}>
         {focused && !chatOpen && (
           <div className="absolute bottom-full left-0 right-0 mb-2 flex flex-wrap justify-center gap-1.5">

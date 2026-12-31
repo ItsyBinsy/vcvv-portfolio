@@ -25,10 +25,11 @@ scripts/
   system-prompt.js      # Builds the chatbot prompt from data.js (imported by api/chat.js)
   convert-images.mjs    # One-off PNG/JPG -> WebP converter (needs `sharp`, not a dependency)
 src/
-  App.jsx               # Desktop layout root, hero scroll animation
+  App.jsx               # Layout root and the tablet layout
   main.jsx              # Lenis setup, optional Lambda warmup ping, Vercel Analytics
   index.css, App.css    # Global styles
   components/
+    DesktopSplit.jsx    # Desktop layout: fixed hero on the left, scrolling content on the right
     FloatingNav.jsx     # Ask bar with the liquid hover nav
     Chatbot.jsx         # AI chat UI (lazy-loaded), calls the chat endpoint
     MobileLayout.jsx    # Mobile-only layout
