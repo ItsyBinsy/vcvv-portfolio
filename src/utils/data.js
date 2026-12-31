@@ -24,20 +24,21 @@ export const skillsData = {
   // Featured skills for carousel (top skills to showcase)
   featured: [
     { name: "ReactJS", icon: "SiReact", description: "Main frontend framework. Shipped a quiz app at Blackfort, StudAI, Star Coloroof, and this portfolio." },
+    { name: "ASP.NET Core", icon: "SiDotnet", description: "Day-to-day stack at Blackfort. Ships full features on HMBITS, a live healthcare platform, after starting as an intern fixing bugs." },
     { name: "Next.js", icon: "SiNextdotjs", description: "Built Saan Tayo Kakain, a live PWA, including API routes and dynamic OG images." },
+    { name: "TypeScript", icon: "SiTypescript", description: "Typed end to end on Saan Tayo Kakain: API responses, store slices, and test fixtures." },
+    { name: "MySQL", icon: "SiMysql", description: "Schemas and queries for StudAI, Barangay 24/7, and the FAST payroll system, including transactional score updates." },
+    { name: "Tailwind CSS", icon: "SiTailwindcss", description: "Default styling for every recent project, including dark mode and the full design system of this site." },
     { name: "Node.js", icon: "SiNodedotjs", description: "Backend of StudAI: REST API, real-time quiz battles, and server-side scoring." },
+    { name: "Azure DevOps", icon: "MdOutlineDevices", description: "Daily at Blackfort since the internship: sprint boards, pipelines, and PR reviews." },
     { name: "Express.js", icon: "SiExpress", description: "REST APIs for StudAI and Star Coloroof." },
     { name: "Laravel", icon: "SiLaravel", description: "Barangay 24/7: three-role access control, 7 models, deployed on DigitalOcean." },
-    { name: "ASP.NET Core", icon: "SiDotnet", description: "Day-to-day stack at Blackfort. Ships full features on HMBITS, a live healthcare platform, after starting as an intern fixing bugs." },
     { name: "Flutter", icon: "SiFlutter", description: "Led a 3-person team building NamNam, a Firebase-backed restaurant app." },
-    { name: "MySQL", icon: "SiMysql", description: "Schemas and queries for StudAI, Barangay 24/7, and the FAST payroll system, including transactional score updates." },
     { name: "Firebase", icon: "SiFirebase", description: "Firestore in NamNam and Realtime Database for live quiz battles in StudAI." },
     { name: "Supabase", icon: "SiSupabase", description: "Explored independently: auth, real-time subscriptions, and Postgres storage. Not used in a shipped project yet." },
     { name: "JavaScript", icon: "SiJavascript", description: "Vanilla JS client storefront with no framework: 26 products, search, filtering, and swipe gestures." },
-    { name: "Tailwind CSS", icon: "SiTailwindcss", description: "Default styling for every recent project, including dark mode and the full design system of this site." },
     { name: "Figma", icon: "SiFigma", description: "Mocked up NamNam before building it, and turned client Figma designs into React at Blackfort." },
     { name: "Git", icon: "SiGit", description: "Daily use on solo and team projects: branching, rebasing, and PR review." },
-    { name: "Azure DevOps", icon: "MdOutlineDevices", description: "Daily at Blackfort since the internship: sprint boards, pipelines, and PR reviews." },
   ],
 
   // All skills organized by category
