@@ -74,7 +74,7 @@ const HeroPanel = ({ hoveredPanel, setHoveredPanel }) => {
         <img
           src={isDarkMode ? heroData.image.dark : heroData.image.light}
           alt={heroData.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-top"
           fetchPriority="high"
           style={{ objectPosition: '50% 8%' }}
         />
